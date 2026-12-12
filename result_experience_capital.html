@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ExC CANVAS - みんなの体験資本</title>
+    <title>ExC（エクシー） - みんなの体験資本</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Shippori+Mincho:wght@400;700&family=Cinzel:wght@400;700&display=swap');
 
@@ -163,12 +163,20 @@
             .hero-title { font-size: 1.3rem; }
             .hero-count { font-size: 2.2rem; }
         }
+    
+        /* ===== ExC ロゴ（横組み） ===== */
+        .exc-lockup { display: inline-flex; align-items: center; gap: 9px; line-height: 1; vertical-align: middle; }
+        .exc-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #A8456A; letter-spacing: 0.04em; }
+        .exc-sub { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid #e3d9dd; padding-left: 9px; text-align: left; }
+        .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
+        .exc-en em { font-style: normal; color: #A8456A; }
+        .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
     </style>
 </head>
 <body>
 
 <div class="top-nav">
-    <a href="/" class="top-nav-logo">ExC CANVAS</a>
+    <a href="/" class="top-nav-logo"><span class="exc-lockup"><span class="exc-mark">ExC</span><span class="exc-sub"><span class="exc-en"><em>Ex</em>perience <em>C</em>apital</span><span class="exc-ja">エクシー ｜ 体験資本</span></span></span></a>
     <div class="top-nav-right">
         <a href="diagnosis.html" class="top-nav-link">診断する</a>
         <a href="/" class="top-nav-link">トップに戻る</a>
@@ -198,13 +206,13 @@
 
     <div class="cta-section">
         <a href="diagnosis.html" class="btn-cta">
-            DRAW YOUR STORY
+            DISCOVER YOUR CAPITAL
             <span class="btn-cta-sub">体験資本の可視化をはじめる</span>
         </a>
     </div>
 </div>
 
-<div class="footer">© 2026 ExC CANVAS - Experience Capital Assessment<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;font-size:0.82rem;">お問い合わせ・フィードバック</a></div>
+<div class="footer">© 2026 ExC（エクシー）Experience Capital<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;font-size:0.82rem;">お問い合わせ・フィードバック</a></div>
 
 <script>
 // ================================

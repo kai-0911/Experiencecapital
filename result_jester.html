@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>仮面の道化師 - ExC CANVAS診断結果</title>
+    <title>仮面の道化師 - ExC（エクシー）</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Shippori+Mincho:wght@400;700&display=swap');
 
@@ -748,6 +748,14 @@
         .rating-btn:disabled { cursor: default; }
         .rating-labels { display: flex; justify-content: space-between; max-width: 270px; margin: 8px auto 0; font-size: 0.68rem; color: #aaa; }
         .rating-thanks { margin-top: 14px; font-size: 0.8rem; color: #A8456A; min-height: 1.2em; }
+    
+        /* ===== ExC ロゴ（横組み） ===== */
+        .exc-lockup { display: inline-flex; align-items: center; gap: 9px; line-height: 1; vertical-align: middle; }
+        .exc-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #A8456A; letter-spacing: 0.04em; }
+        .exc-sub { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid #e3d9dd; padding-left: 9px; text-align: left; }
+        .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
+        .exc-en em { font-style: normal; color: #A8456A; }
+        .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
     </style>
 </head>
 <body>
@@ -755,7 +763,7 @@
 <div class="container">
     <!-- ヘッダー -->
     <div class="top-nav">
-        <a href="/" class="top-nav-logo">ExC CANVAS</a>
+        <a href="/" class="top-nav-logo"><span class="exc-lockup"><span class="exc-mark">ExC</span><span class="exc-sub"><span class="exc-en"><em>Ex</em>perience <em>C</em>apital</span><span class="exc-ja">エクシー ｜ 体験資本</span></span></span></a>
         <div class="top-nav-right">
             <a href="result_experience_capital.html" class="top-nav-link">みんなの体験資本</a>
             <a href="/" class="top-nav-link">トップに戻る</a>
@@ -763,7 +771,7 @@
     </div>
 
     <div class="header">
-        <div class="logo">ExC Canvas</div>
+        <div class="logo">ExC ｜ Experience Capital</div>
         <h1 class="character-name-hero">仮面の道化師</h1>
         <p class="character-name-en-hero">The Masked Jester</p>
     </div>
@@ -998,7 +1006,7 @@
 
     <!-- フッター -->
     <div class="footer">
-        © 2026 ExC CANVAS - Experience Capital Assessment<br>
+        © 2026 ExC（エクシー）Experience Capital<br>
         <a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;font-size:0.82rem;">お問い合わせ・フィードバック</a>
     </div>
 </div>
@@ -1263,7 +1271,7 @@ function generateShareCard() {
     ctx.font = '600 20px "Cormorant Garamond",serif';
     ctx.fillStyle = '#A8456A';
     ctx.textAlign = 'center';
-    ctx.fillText('ExC CANVAS', W/2, 40);
+    ctx.fillText('ExC  Experience Capital', W/2, 40);
     ctx.font = '300 10px "Cormorant Garamond",serif';
     ctx.fillStyle = '#C08CA3';
     ctx.fillText('Experience Capital', W/2, 56);
@@ -1410,7 +1418,7 @@ function downloadCard(){
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
-            a.download = 'ExC_CANVAS_' + characterName + '.png';
+            a.download = 'ExC_' + characterName + '.png';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1428,7 +1436,7 @@ function downloadCard(){
     }
 }
 function shareX(){
-    var t = 'わたしの体験資本のかたちは「'+characterName+'」でした\n\n#ExCCANVAS #体験資本';
+    var t = 'わたしの体験資本のかたちは「'+characterName+'」でした\n\n#エクシー #体験資本';
     var u = 'https://exc-canvas.com';
     var url = 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u);
     var a = document.createElement('a');

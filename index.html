@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ExC CANVAS</title>
+    <title>ExC（エクシー）Experience Capital｜体験資本の可視化</title>
+    <meta name="description" content="喜びも、痛みも、感動も、なにげない日常も。そのすべてが、あなたの資本になる。ExC（エクシー）は、あなたが積み重ねてきた体験を12の軸で「体験資本」として可視化するツールです。">
+    <meta property="og:title" content="ExC（エクシー）Experience Capital｜体験資本の可視化">
+    <meta property="og:description" content="喜びも、痛みも、感動も、なにげない日常も。そのすべてが、あなたの資本になる。">
+    <meta property="og:url" content="https://exc-canvas.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://exc-canvas.com/1.png">
+    <meta name="twitter:card" content="summary">
     <link rel="preload" as="image" href="1.png">
     <link rel="preload" as="image" href="2.png">
     <link rel="preload" as="image" href="3.png">
@@ -565,6 +572,30 @@
             .btn-start { padding: 16px 36px !important; font-size: 0.85rem !important; }
             .btn-start span { font-size: 0.72rem !important; }
         }
+    
+        /* ===== ExC ロゴ（横組み） ===== */
+        .exc-lockup { display: inline-flex; align-items: center; gap: 9px; line-height: 1; vertical-align: middle; }
+        .exc-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #A8456A; letter-spacing: 0.04em; }
+        .exc-sub { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid #e3d9dd; padding-left: 9px; text-align: left; }
+        .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
+        .exc-en em { font-style: normal; color: #A8456A; }
+        .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        .hero-title { letter-spacing: 0.06em !important; }
+        .hero-reading { margin: 4px 0 0; font-size: 0.8rem; letter-spacing: 0.35em; color: #999; }
+        .hero-subtitle { color: #aaa !important; }
+        .hero-subtitle em { font-style: normal; color: var(--gold); }
+        .hero-ja { margin: 4px 0 0; font-family: 'Shippori Mincho', serif; font-size: 0.85rem; letter-spacing: 0.3em; color: #777; }
+        .main-catch { font-size: 2.1rem !important; line-height: 1.75 !important; }
+        .main-catch br.sp { display: none; }
+        .logo-main .exc-mark { font-size: 1.5rem; }
+        @media (max-width: 600px) {
+            .main-catch { font-size: 1.32rem !important; line-height: 1.75 !important; }
+            .main-catch br.sp { display: inline; }
+            .hero-reading { font-size: 0.68rem; }
+            .hero-title-wrap { margin-top: 26px !important; }
+            .hero-ja { font-size: 0.72rem; }
+        }
     </style>
 </head>
 <body>
@@ -581,7 +612,7 @@
 </div>
 
 <header>
-    <div class="logo-main" onclick="location.reload()">ExC CANVAS</div>
+    <div class="logo-main" onclick="location.reload()"><span class="exc-lockup"><span class="exc-mark">ExC</span><span class="exc-sub"><span class="exc-en"><em>Ex</em>perience <em>C</em>apital</span><span class="exc-ja">エクシー ｜ 体験資本</span></span></span></div>
     <nav class="header-links">
         <a href="characters.html" class="header-link">16のキャラクター</a>
         <a href="result_experience_capital.html" class="header-link">みんなの体験資本</a>
@@ -602,8 +633,10 @@
 <div id="screen-top">
     <section class="hero-section">
         <div class="hero-title-wrap">
-            <h1 class="hero-title">ExC CANVAS</h1>
-            <p class="hero-subtitle">Experience Capital</p>
+            <h1 class="hero-title">ExC</h1>
+            <p class="hero-reading">エクシー</p>
+            <p class="hero-subtitle"><em>Ex</em>perience <em>C</em>apital</p>
+            <p class="hero-ja">体験資本</p>
         </div>
         <!-- PC: 3Dカルーセル -->
         <div class="scene" id="carousel-scene">
@@ -616,13 +649,13 @@
         
         <div class="main-catch-wrapper">
             <div class="paint-stroke"></div>
-            <h2 class="main-catch">あなたの体験で、<br>あなたを描く。</h2>
-            <p class="sub-catch">これまでの体験を12の軸で読み解き、<br>一枚のキャンバスに描き出します。</p>
+            <h2 class="main-catch">喜びも、痛みも、感動も、<br class="sp">なにげない日常も。<br>そのすべてが、<br class="sp">あなたの資本になる。</h2>
+            <p class="sub-catch">あなたが積み重ねてきた体験を、<br>12の軸で「体験資本」として可視化します。</p>
         </div>
 
         <div class="controls">
             <button class="btn-start" onclick="event.stopPropagation(); window.location.href='diagnosis.html'">
-                DRAW YOUR STORY <span>体験資本の可視化をはじめる</span>
+                DISCOVER YOUR CAPITAL <span>体験資本を可視化する</span>
             </button>
             <p class="cta-meta">約3分 ・ 無料 ・ 登録不要</p>
             <p class="privacy-note">回答は個人を特定しない形で、診断の改善・統計の公開・研究や出版物での統計的な利用に使います。<a href="privacy.html">プライバシーについて</a></p>
@@ -631,9 +664,10 @@
         <div class="intro-box">
             <div class="intro-title">体験資本とは</div>
             <div class="intro-desc">
-                <p class="intro-chunk">お金や学歴のように、体験は数字になりません。それでも、あなたの考え方や選び方の奥には、これまでに積み重ねてきた体験があります。</p>
-                <p class="intro-chunk">ExC CANVASは、その見えない蓄積を「体験資本」と呼び、12の軸でかたちにします。</p>
-                <p class="intro-chunk">身体で味わったこと、心が震えたこと、偶然の出会い。あなたの体験の厚みと、まだ描かれていない余白が見えてきます。</p>
+                <p class="intro-chunk">私たちは毎日、何かを体験しています。うれしかったこと、苦しかったこと、なんでもない日常。その積み重ねが、ものの考え方や、選ぶ道を形づくっています。</p>
+                <p class="intro-chunk">この、五感で味わい、心と身体に積み重ねてきた体験の蓄積を、<strong>「体験資本」</strong>と呼びます。お金や学歴と同じように、体験もまた、人生を支える資本です。</p>
+                <p class="intro-chunk">知識や情報は、誰でもすぐに手に入る時代になりました。けれど、自分の身体で味わった体験は、ほかの誰にも代われません。だからこそ、体験資本はこれから、いっそう大切になっていきます。</p>
+                <p class="intro-chunk">ExC（エクシー）は、あなたの体験資本を可視化するツールです。12の軸で、積み重ねてきた体験の厚みと、まだ少ない「空白の領域」を見える化します。</p>
             </div>
         </div>
     </section>
@@ -654,7 +688,7 @@
                 <p class="sample-caption">厚い資本：知的・精神的・時間的<br>空白の領域：社会的・身体的</p>
             </div>
             <ul class="sample-list">
-                <li class="intro-chunk"><span class="sample-num">01</span><div><b>あなたの体験が描くキャラクター</b><br>体験の積み重なり方を、16のキャラクターのひとつとして映し出します。</div></li>
+                <li class="intro-chunk"><span class="sample-num">01</span><div><b>あなたの体験が映し出すキャラクター</b><br>体験の積み重なり方を、16のキャラクターのひとつとして映し出します。</div></li>
                 <li class="intro-chunk"><span class="sample-num">02</span><div><b>12軸の体験資本マップ</b><br>どの体験が厚く、どこに余白があるのかが、ひと目でわかります。</div></li>
                 <li class="intro-chunk"><span class="sample-num">03</span><div><b>これからの体験のヒント</b><br>空白の領域から、次に味わってみたい体験を考えるきっかけを届けます。</div></li>
             </ul>
@@ -666,7 +700,7 @@
         <div class="steps-container">
             <div class="step-card">
                 <div class="step-num">01</div>
-                <div class="step-title">記憶をたどる</div>
+                <div class="step-title">体験を振り返る</div>
                 <div class="step-desc">これまでの体験についての問いに、直感で答えていきます。</div>
             </div>
             <div class="step-card">
@@ -676,8 +710,8 @@
             </div>
             <div class="step-card">
                 <div class="step-num">03</div>
-                <div class="step-title">余白に色を足す</div>
-                <div class="step-desc">まだ描かれていない領域を知り、次に味わいたい体験を考えます。</div>
+                <div class="step-title">次の体験を選ぶ</div>
+                <div class="step-desc">空白の領域を知り、これから味わいたい体験を考えます。</div>
             </div>
         </div>
         
@@ -687,7 +721,7 @@
         </div>
         <div class="controls" style="margin-top: 50px;">
             <button class="btn-start" onclick="event.stopPropagation(); window.location.href='diagnosis.html'">
-                DRAW YOUR STORY <span>体験資本の可視化をはじめる</span>
+                DISCOVER YOUR CAPITAL <span>体験資本を可視化する</span>
             </button>
             <p class="cta-meta">約3分 ・ 無料 ・ 登録不要</p>
         </div>
@@ -956,6 +990,6 @@ document.querySelectorAll('.intro-chunk').forEach(chunk => {
 </script>
 
 
-<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC CANVAS<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a> ・ <a href="privacy.html" style="color:#aaa;text-decoration:underline;white-space:nowrap;">プライバシーについて</a></div>
+<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC（エクシー）<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a> ・ <a href="privacy.html" style="color:#aaa;text-decoration:underline;white-space:nowrap;">プライバシーについて</a></div>
 </body>
 </html>

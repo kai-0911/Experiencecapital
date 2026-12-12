@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>ExC CANVAS - 診断</title>
+    <title>ExC（エクシー） - 診断</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Shippori+Mincho:wght@400;700&display=swap');
 
@@ -448,6 +448,14 @@
             opacity: 0.15; filter: blur(20px);
             transition: width 2s ease, height 2s ease, opacity 2s ease;
         }
+    
+        /* ===== ExC ロゴ（横組み） ===== */
+        .exc-lockup { display: inline-flex; align-items: center; gap: 9px; line-height: 1; vertical-align: middle; }
+        .exc-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #A8456A; letter-spacing: 0.04em; }
+        .exc-sub { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid #e3d9dd; padding-left: 9px; text-align: left; }
+        .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
+        .exc-en em { font-style: normal; color: #A8456A; }
+        .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
     </style>
 </head>
 <body>
@@ -455,7 +463,7 @@
 <div class="splash" id="splashBg"></div>
 
 <div class="nav">
-    <a href="/" class="nav-logo">ExC CANVAS</a>
+    <a href="/" class="nav-logo"><span class="exc-lockup"><span class="exc-mark">ExC</span><span class="exc-sub"><span class="exc-en"><em>Ex</em>perience <em>C</em>apital</span><span class="exc-ja">エクシー ｜ 体験資本</span></span></span></a>
     <div class="nav-right">
         <button class="nav-back" id="backBtn" onclick="goBack()" style="display:none">← 戻る</button>
         <a href="/" class="nav-home">トップ</a>
@@ -919,6 +927,6 @@ render();
 
 </script>
 
-<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC CANVAS<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a> ・ <a href="privacy.html" style="color:#aaa;text-decoration:underline;white-space:nowrap;">プライバシーについて</a></div>
+<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC（エクシー）<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a> ・ <a href="privacy.html" style="color:#aaa;text-decoration:underline;white-space:nowrap;">プライバシーについて</a></div>
 </body>
 </html>
