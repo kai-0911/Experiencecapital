@@ -19,12 +19,12 @@
 
         :root {
             --bg-canvas: #ffffff; 
-            --gold: #C85A7C; 
-            --gold-dark: #A04661; 
-            --gold-border: #7D344A; 
+            --gold: #A8456A; 
+            --gold-dark: #8A3656; 
+            --gold-border: #6E2A45; 
             --text-main: #333333; 
             --text-desc: #555555;
-            --btn-shadow: rgba(200, 90, 124, 0.4);
+            --btn-shadow: rgba(168,69,106, 0.4);
         }
 
         * { box-sizing: border-box; }
@@ -73,7 +73,7 @@
             z-index: 100;
             background: rgba(255,255,255,0.92);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(200,90,124,0.08);
+            border-bottom: 1px solid rgba(168,69,106,0.08);
             display: flex; align-items: center; justify-content: space-between;
         }
         .logo-main { 
@@ -143,12 +143,12 @@
         .slide-menu a:hover { color: var(--gold); }
         .slide-menu a.menu-cta {
             display: inline-block; margin-top: 20px;
-            background: linear-gradient(135deg, #F06292, #D05A7C);
+            background: linear-gradient(135deg, #B8577A, #A8456A);
             color: #fff; font-weight: 700;
             padding: 14px 30px; border-radius: 30px;
             border-bottom: none; text-align: center;
             font-size: 0.85rem; letter-spacing: 0.05em;
-            box-shadow: 0 4px 15px rgba(232,107,143,0.3);
+            box-shadow: 0 4px 15px rgba(184,87,122,0.3);
         }
         .menu-overlay {
             position: fixed; inset: 0;
@@ -226,14 +226,14 @@
         }
         .carousel-item img { 
             width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; 
-            filter: drop-shadow(0 15px 30px rgba(200, 90, 124, 0.25)) grayscale(100%); 
+            filter: drop-shadow(0 15px 30px rgba(168,69,106, 0.25)) grayscale(100%); 
             background: transparent; 
             border-radius: 10px;
             padding: 10px;
             transition: filter 8s ease;
         }
         .carousel-item img.colored {
-            filter: drop-shadow(0 15px 30px rgba(200, 90, 124, 0.25)) grayscale(0%);
+            filter: drop-shadow(0 15px 30px rgba(168,69,106, 0.25)) grayscale(0%);
         }
 
         /* モバイル: シンプル単体画像 */
@@ -247,18 +247,18 @@
         .mobile-char img {
             width: 100%; height: 100%;
             object-fit: contain;
-            filter: drop-shadow(0 10px 25px rgba(200,90,124,0.2)) grayscale(100%);
+            filter: drop-shadow(0 10px 25px rgba(168,69,106,0.2)) grayscale(100%);
             transition: opacity 0.5s ease, filter 8s ease;
         }
         .mobile-char img.colored {
-            filter: drop-shadow(0 10px 25px rgba(200,90,124,0.2)) grayscale(0%);
+            filter: drop-shadow(0 10px 25px rgba(168,69,106,0.2)) grayscale(0%);
         }
 
         /* キャッチコピー */
         .main-catch-wrapper { margin-bottom: 40px; text-align: center; position: relative; }
         .paint-stroke {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 320px; height: 320px;
-            background: radial-gradient(circle, rgba(232, 107, 143, 0.2) 0%, rgba(255, 180, 100, 0.1) 40%, transparent 70%); border-radius: 50%;
+            background: radial-gradient(circle, rgba(184,87,122, 0.2) 0%, rgba(255, 180, 100, 0.1) 40%, transparent 70%); border-radius: 50%;
             z-index: -1; filter: blur(20px); opacity: 0; animation: fadeIn 1.5s ease-out 0.5s forwards;
         }
         .main-catch {
@@ -269,7 +269,7 @@
         /* ボタン */
         .controls { position: relative; text-align: center; z-index: 20; margin-bottom: 80px; opacity: 0; animation: fadeIn 1.0s ease-out 0.9s forwards; }
         .btn-start {
-            background: linear-gradient(135deg, #F06292 0%, #E84880 50%, #D05A7C 100%);
+            background: linear-gradient(135deg, #B8577A 0%, #AE4C70 50%, #A8456A 100%);
             border: none;
             color: #ffffff;
             padding: 28px 80px;
@@ -279,7 +279,7 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-            box-shadow: 0 12px 30px rgba(232, 107, 143, 0.5);
+            box-shadow: 0 12px 30px rgba(184,87,122, 0.5);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -328,15 +328,15 @@
         }
         
         @keyframes btnPulse {
-            0%, 100% { box-shadow: 0 12px 30px rgba(232, 107, 143, 0.5); }
-            50% { box-shadow: 0 12px 45px rgba(232, 107, 143, 0.7), 0 0 20px rgba(232, 107, 143, 0.3); }
+            0%, 100% { box-shadow: 0 12px 30px rgba(184,87,122, 0.5); }
+            50% { box-shadow: 0 12px 45px rgba(184,87,122, 0.7), 0 0 20px rgba(184,87,122, 0.3); }
         }
         .btn-start { animation: fadeIn 1.0s ease-out 0.9s forwards, btnPulse 2.5s ease-in-out 2s infinite; }
 
         /* 紹介文 */
         .intro-box {
             text-align: left; max-width: 680px; padding: 0 24px; z-index: 5; margin: 0 auto;
-            border-top: 1px solid rgba(220, 20, 60, 0.4); padding-top: 60px; margin-bottom: 60px;
+            border-top: 1px solid rgba(168,69,106, 0.4); padding-top: 60px; margin-bottom: 60px;
             opacity: 0; animation: fadeIn 1.0s ease-out 1.2s forwards;
         }
         .intro-title { text-align: center; font-size: 2.2rem; color: var(--gold); font-weight: 700; margin-bottom: 30px; letter-spacing: 0.1em; }
@@ -360,7 +360,7 @@
         }
 
         /* ステップ紹介 */
-        .mechanism-section { width: 100%; background: linear-gradient(180deg, rgba(232, 107, 143, 0.06) 0%, rgba(232, 107, 143, 0.12) 50%, rgba(255, 200, 150, 0.08) 100%); padding: 80px 20px 120px; display: flex; flex-direction: column; align-items: center; }
+        .mechanism-section { width: 100%; background: linear-gradient(180deg, rgba(184,87,122, 0.06) 0%, rgba(184,87,122, 0.12) 50%, rgba(255, 200, 150, 0.08) 100%); padding: 80px 20px 120px; display: flex; flex-direction: column; align-items: center; }
         .section-title-ja { font-family: 'Shippori Mincho', serif; color: var(--text-main); font-size: 1.4rem; font-weight: 700; margin-bottom: 60px; position: relative; letter-spacing: 0.1em; }
         .section-title-ja::after { content: ""; display: block; width: 60px; height: 2px; background: var(--gold); margin: 20px auto 0; border-radius: 2px; }
         .steps-container { 
@@ -397,9 +397,9 @@
             max-width: 650px; 
             padding: 45px 50px;
             border-radius: 20px; 
-            box-shadow: 0 10px 40px rgba(200, 90, 124, 0.18); 
+            box-shadow: 0 10px 40px rgba(168,69,106, 0.18); 
             text-align: left;
-            border: 2px solid rgba(200, 90, 124, 0.25);
+            border: 2px solid rgba(168,69,106, 0.25);
             position: relative; 
             transition: all 0.4s ease;
             opacity: 0;
@@ -417,7 +417,7 @@
             background: var(--gold);
             border-radius: 50%;
             transform: translateX(-10px);
-            box-shadow: 0 0 0 5px rgba(200, 90, 124, 0.2);
+            box-shadow: 0 0 0 5px rgba(168,69,106, 0.2);
         }
         
         .step-card.visible {
@@ -431,8 +431,8 @@
         }
         .step-card:hover { 
             transform: translateY(-8px) scale(1.02); 
-            box-shadow: 0 15px 50px rgba(200, 90, 124, 0.25);
-            border-color: rgba(200, 90, 124, 0.4);
+            box-shadow: 0 15px 50px rgba(168,69,106, 0.25);
+            border-color: rgba(168,69,106, 0.4);
         }
         .step-num { 
             font-family: 'Cinzel', serif; 
@@ -489,7 +489,7 @@
                 font-size: 0.75rem;
                 letter-spacing: 0.1em;
                 border-radius: 40px;
-                box-shadow: 0 8px 20px rgba(232,107,143,0.4);
+                box-shadow: 0 8px 20px rgba(184,87,122,0.4);
             }
             .btn-start span { font-size: 0.6rem; margin-top: 4px; }
 
@@ -513,7 +513,7 @@
                 padding: 28px 20px 22px;
                 border-radius: 14px;
                 max-width: 100%;
-                box-shadow: 0 5px 20px rgba(200,90,124,0.12);
+                box-shadow: 0 5px 20px rgba(168,69,106,0.12);
                 border-width: 1.5px;
             }
             .step-card::before { width: 14px; height: 14px; top: -28px; transform: translateX(-7px); }
@@ -529,6 +529,41 @@
             .logo-main { font-size: 1rem; letter-spacing: 0.08em; }
             .header-links { display: none !important; }
             .hamburger { display: block !important; }
+        }
+
+        /* ===== 2026-12 追加 ===== */
+        .sub-catch { margin: 14px 0 0; font-family: 'Shippori Mincho', serif; font-size: 1.1rem; line-height: 1.9; color: var(--text-desc); opacity: 0; animation: fadeIn 1.0s ease-out 0.8s forwards; }
+        .main-catch { font-size: 2.5rem; line-height: 1.6; }
+        .cta-meta { margin: 16px 0 0; font-size: 0.85rem; color: #888; letter-spacing: 0.1em; }
+        .privacy-note { margin: 10px auto 0; max-width: 340px; font-size: 0.72rem; line-height: 1.7; color: #aaa; }
+        .privacy-note a { color: #aaa; text-decoration: underline; white-space: nowrap; }
+        .sample-section { width: 100%; padding: 70px 20px 80px; display: flex; flex-direction: column; align-items: center; }
+        .sample-wrap { display: flex; gap: 48px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 920px; }
+        .sample-card { width: 300px; background: #fff; border-radius: 20px; box-shadow: 0 6px 30px rgba(168,69,106,0.10); padding: 24px 22px 20px; text-align: center; }
+        .sample-label { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); margin: 0 0 8px; }
+        .sample-img { width: 120px; height: auto; display: block; margin: 0 auto 6px; }
+        .sample-name { font-family: 'Shippori Mincho', serif; font-size: 1.15rem; font-weight: 700; color: #444; margin: 0; }
+        .sample-en { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: #999; margin: 0 0 10px; letter-spacing: 0.1em; }
+        .sample-radar { width: 210px; height: 210px; display: block; margin: 0 auto; }
+        .sample-caption { font-size: 0.72rem; color: #888; line-height: 1.7; margin: 8px 0 0; }
+        .sample-list { list-style: none; padding: 0; margin: 0; max-width: 420px; }
+        .sample-list li { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 26px; font-size: 1rem; line-height: 1.85; color: var(--text-desc); }
+        .sample-list b { color: #444; font-family: 'Shippori Mincho', serif; }
+        .sample-num { flex: 0 0 auto; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); line-height: 1.3; }
+        .explore-links { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; margin-top: 50px; }
+        .explore-links a { color: var(--gold); text-decoration: none; font-size: 0.95rem; border-bottom: 1px solid rgba(168,69,106,0.35); padding-bottom: 3px; }
+        @media (max-width: 600px) {
+            .main-catch { font-size: 1.55rem !important; line-height: 1.7 !important; }
+            .sub-catch { font-size: 0.92rem; }
+            .intro-title { font-size: 1.15rem !important; }
+            .intro-desc, .intro-chunk { font-size: 0.95rem !important; line-height: 1.95 !important; }
+            .sample-section { padding: 40px 16px 50px; }
+            .sample-wrap { gap: 30px; }
+            .sample-list li { font-size: 0.92rem; margin-bottom: 20px; }
+            .explore-links { flex-direction: column; align-items: center; gap: 14px; margin-top: 34px; }
+            .step-desc { font-size: 0.9rem !important; line-height: 1.85 !important; }
+            .btn-start { padding: 16px 36px !important; font-size: 0.85rem !important; }
+            .btn-start span { font-size: 0.72rem !important; }
         }
     </style>
 </head>
@@ -548,7 +583,7 @@
 <header>
     <div class="logo-main" onclick="location.reload()">ExC CANVAS</div>
     <nav class="header-links">
-        <a href="characters.html" class="header-link">体験のかたち</a>
+        <a href="characters.html" class="header-link">16のキャラクター</a>
         <a href="result_experience_capital.html" class="header-link">みんなの体験資本</a>
         <a href="diagnosis.html" class="header-link primary">診断する</a>
     </nav>
@@ -559,7 +594,7 @@
 
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 <div class="slide-menu" id="slideMenu">
-    <a href="characters.html">体験のかたち</a>
+    <a href="characters.html">16のキャラクター</a>
     <a href="result_experience_capital.html">みんなの体験資本</a>
     <a href="diagnosis.html" class="menu-cta">診断する</a>
 </div>
@@ -581,30 +616,48 @@
         
         <div class="main-catch-wrapper">
             <div class="paint-stroke"></div>
-            <h2 class="main-catch">あなたの「体験」を<br>「資本」として可視化します</h2>
+            <h2 class="main-catch">あなたの体験で、<br>あなたを描く。</h2>
+            <p class="sub-catch">これまでの体験を12の軸で読み解き、<br>一枚のキャンバスに描き出します。</p>
         </div>
 
         <div class="controls">
             <button class="btn-start" onclick="event.stopPropagation(); window.location.href='diagnosis.html'">
                 DRAW YOUR STORY <span>体験資本の可視化をはじめる</span>
             </button>
+            <p class="cta-meta">約3分 ・ 無料 ・ 登録不要</p>
+            <p class="privacy-note">回答は個人を特定しない形で、診断の改善・統計の公開・研究や出版物での統計的な利用に使います。<a href="privacy.html">プライバシーについて</a></p>
         </div>
 
         <div class="intro-box">
-            <div class="intro-title">体験資本の可視化とは</div>
+            <div class="intro-title">体験資本とは</div>
             <div class="intro-desc">
-                <p class="intro-chunk">私たちは誰もが、人生を通じて無数の「体験」を積み重ねています。しかし、その価値は目に見えず、名前もなく、ただ記憶の中に埋もれていくだけでした。</p>
-                
-                <p class="intro-chunk">ExC CANVASは、あなたの体験を「資本」として可視化するツールです。</p>
-                
-                <p class="intro-chunk">体験は、お金や学歴のように数値化できるものではありません。しかし、あなたの思考の癖、行動の傾向、価値観の源泉――それらすべては、過去の体験という「見えない資本」が形作っています。</p>
-                
-                <p class="intro-chunk">あなたの体験を12の軸で読み解き、一人の「キャラクター」として映し出します。まるで鏡の中の自分に名前がつくように、形のなかった過去が、物語を持つ存在になる。それは初めて、客観的に「自分」を見つめ直せる瞬間です。</p>
-                
-                <p class="intro-chunk">可視化された自分と向き合うことで見えてくるもの。それは、あなたがどんな体験によって形作られてきたのか。そして同時に、まだ経験していない「空白の領域」――足りない体験の存在です。過去を知り、不足を知ることで、これから何を経験すべきか、どんな未来を描くべきか。その答えへの道筋が、はっきりと見えてきます。</p>
-                
-                <p class="intro-chunk">真っ白なキャンバスに、あなた自身の色で人生を描いていく。ExC CANVASは、その最初の一筆となるツールです。</p>
+                <p class="intro-chunk">お金や学歴のように、体験は数字になりません。それでも、あなたの考え方や選び方の奥には、これまでに積み重ねてきた体験があります。</p>
+                <p class="intro-chunk">ExC CANVASは、その見えない蓄積を「体験資本」と呼び、12の軸でかたちにします。</p>
+                <p class="intro-chunk">身体で味わったこと、心が震えたこと、偶然の出会い。あなたの体験の厚みと、まだ描かれていない余白が見えてきます。</p>
             </div>
+        </div>
+    </section>
+
+    <section class="sample-section">
+        <div class="section-title-ja">結果でわかること</div>
+        <div class="sample-wrap">
+            <div class="sample-card intro-chunk">
+                <p class="sample-label">結果の例</p>
+                <img src="1.png" alt="沈黙の賢者" class="sample-img">
+                <p class="sample-name">沈黙の賢者</p>
+                <p class="sample-en">The Silent Sage</p>
+                <svg class="sample-radar" viewBox="0 0 220 220" aria-label="12軸の体験資本マップの例">
+                    <g fill="none" stroke="#ebe3e6" stroke-width="1"><polygon points="110.0,40.0 145.0,49.4 170.6,75.0 180.0,110.0 170.6,145.0 145.0,170.6 110.0,180.0 75.0,170.6 49.4,145.0 40.0,110.0 49.4,75.0 75.0,49.4"/><polygon points="110.0,63.3 133.3,69.6 150.4,86.7 156.7,110.0 150.4,133.3 133.3,150.4 110.0,156.7 86.7,150.4 69.6,133.3 63.3,110.0 69.6,86.7 86.7,69.6"/><polygon points="110.0,86.7 121.7,89.8 130.2,98.3 133.3,110.0 130.2,121.7 121.7,130.2 110.0,133.3 98.3,130.2 89.8,121.7 86.7,110.0 89.8,98.3 98.3,89.8"/><line x1="110" y1="110" x2="110.0" y2="40.0"/><line x1="110" y1="110" x2="145.0" y2="49.4"/><line x1="110" y1="110" x2="170.6" y2="75.0"/><line x1="110" y1="110" x2="180.0" y2="110.0"/><line x1="110" y1="110" x2="170.6" y2="145.0"/><line x1="110" y1="110" x2="145.0" y2="170.6"/><line x1="110" y1="110" x2="110.0" y2="180.0"/><line x1="110" y1="110" x2="75.0" y2="170.6"/><line x1="110" y1="110" x2="49.4" y2="145.0"/><line x1="110" y1="110" x2="40.0" y2="110.0"/><line x1="110" y1="110" x2="49.4" y2="75.0"/><line x1="110" y1="110" x2="75.0" y2="49.4"/></g>
+                    <polygon points="110.0,96.0 143.2,52.4 146.4,89.0 141.5,110.0 119.1,115.2 127.5,140.3 110.0,169.5 83.8,155.5 88.8,122.3 82.0,110.0 91.8,99.5 96.0,85.8" fill="rgba(168,69,106,0.18)" stroke="#A8456A" stroke-width="1.5"/>
+                    <g font-size="9" fill="#999" text-anchor="middle" dominant-baseline="middle"><text x="110.0" y="24.0">身体</text><text x="153.0" y="35.5">知的</text><text x="184.5" y="67.0">創造</text><text x="196.0" y="110.0">文化</text><text x="184.5" y="153.0">社会</text><text x="153.0" y="184.5">感情</text><text x="110.0" y="196.0">精神</text><text x="67.0" y="184.5">時間</text><text x="35.5" y="153.0">空間</text><text x="24.0" y="110.0">偶然</text><text x="35.5" y="67.0">自然</text><text x="67.0" y="35.5">経済</text></g>
+                </svg>
+                <p class="sample-caption">厚い資本：知的・精神的・時間的<br>空白の領域：社会的・身体的</p>
+            </div>
+            <ul class="sample-list">
+                <li class="intro-chunk"><span class="sample-num">01</span><div><b>あなたの体験が描くキャラクター</b><br>体験の積み重なり方を、16のキャラクターのひとつとして映し出します。</div></li>
+                <li class="intro-chunk"><span class="sample-num">02</span><div><b>12軸の体験資本マップ</b><br>どの体験が厚く、どこに余白があるのかが、ひと目でわかります。</div></li>
+                <li class="intro-chunk"><span class="sample-num">03</span><div><b>これからの体験のヒント</b><br>空白の領域から、次に味わってみたい体験を考えるきっかけを届けます。</div></li>
+            </ul>
         </div>
     </section>
 
@@ -613,25 +666,30 @@
         <div class="steps-container">
             <div class="step-card">
                 <div class="step-num">01</div>
-                <div class="step-title">記憶の探索</div>
-                <div class="step-desc">たった3分、記憶のキャンバスへ。あなたが無意識に積み重ねてきた思考や行動のクセを、いくつかの問いかけを通じて紐解きます。</div>
+                <div class="step-title">記憶をたどる</div>
+                <div class="step-desc">これまでの体験についての問いに、直感で答えていきます。</div>
             </div>
             <div class="step-card">
                 <div class="step-num">02</div>
-                <div class="step-title">物語の具現化</div>
-                <div class="step-desc">あなたの体験が、ひとつの「キャラクター」となって現れます。名前を持ち、物語を持つその姿は、まるでもう一人の自分。客観的な視点が、新しい気づきを運んでくれます。</div>
+                <div class="step-title">もう一人の自分に出会う</div>
+                <div class="step-desc">あなたの体験の形が、名前と物語を持つキャラクターとして現れます。</div>
             </div>
             <div class="step-card">
                 <div class="step-num">03</div>
-                <div class="step-title">未来を描く</div>
-                <div class="step-desc">自分に足りない「色」を知ることは、新しい可能性へのヒント。過去の体験を「資本」に変えて、人生をより豊かにする次の一歩を踏み出しましょう。</div>
+                <div class="step-title">余白に色を足す</div>
+                <div class="step-desc">まだ描かれていない領域を知り、次に味わいたい体験を考えます。</div>
             </div>
         </div>
         
-        <div class="controls" style="margin-top: 60px;">
+        <div class="explore-links">
+            <a href="characters.html">16のキャラクターを見る →</a>
+            <a href="result_experience_capital.html">みんなの体験資本を見る →</a>
+        </div>
+        <div class="controls" style="margin-top: 50px;">
             <button class="btn-start" onclick="event.stopPropagation(); window.location.href='diagnosis.html'">
                 DRAW YOUR STORY <span>体験資本の可視化をはじめる</span>
             </button>
+            <p class="cta-meta">約3分 ・ 無料 ・ 登録不要</p>
         </div>
     </section>
 </div>
@@ -898,10 +956,6 @@ document.querySelectorAll('.intro-chunk').forEach(chunk => {
 </script>
 
 
-<div style="padding:40px 20px 10px;text-align:center;">
-    <p style="color:#999;font-size:0.85rem;margin-bottom:12px;">体験資本をシェアしよう</p>
-    <img src="qr_code.png" alt="ExC CANVAS QRコード" style="width:120px;height:120px;">
-</div>
-<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC CANVAS<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a></div>
+<div style="padding:30px;text-align:center;color:#999;font-size:0.82rem;">© 2026 ExC CANVAS<br><a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;">お問い合わせ・フィードバック</a> ・ <a href="privacy.html" style="color:#aaa;text-decoration:underline;white-space:nowrap;">プライバシーについて</a></div>
 </body>
 </html>

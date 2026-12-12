@@ -8,10 +8,10 @@
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Shippori+Mincho:wght@400;700&family=Cinzel:wght@400;600;700&display=swap');
 
         :root {
-            --rose: #C85A7C;
-            --rose-dark: #A04661;
-            --rose-light: #E86B8F;
-            --gold: #C85A7C;
+            --rose: #A8456A;
+            --rose-dark: #8A3656;
+            --rose-light: #B8577A;
+            --gold: #A8456A;
             --text: #333;
             --text-light: #888;
             --bg: #ffffff;
@@ -130,14 +130,14 @@
             padding: 12px 16px;
             background: rgba(255,255,255,0.85);
             border-radius: 10px;
-            border: 1px solid rgba(200,90,124,0.08);
+            border: 1px solid rgba(168,69,106,0.08);
             transition: all 0.3s ease;
             cursor: default;
         }
         .char-row:hover {
             transform: translateX(4px);
-            box-shadow: 0 4px 16px rgba(200,90,124,0.1);
-            border-color: rgba(200,90,124,0.2);
+            box-shadow: 0 4px 16px rgba(168,69,106,0.1);
+            border-color: rgba(168,69,106,0.2);
         }
         .char-rank {
             font-family: 'Cormorant Garamond', serif;
@@ -202,13 +202,13 @@
         .axis-card {
             background: rgba(255,255,255,0.85);
             border-radius: 10px;
-            border: 1px solid rgba(200,90,124,0.08);
+            border: 1px solid rgba(168,69,106,0.08);
             padding: 16px 18px;
             transition: all 0.3s ease;
         }
         .axis-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(200,90,124,0.1);
+            box-shadow: 0 4px 16px rgba(168,69,106,0.1);
         }
         .axis-top {
             display: flex;
@@ -265,11 +265,11 @@
             border-radius: 50px;
             text-decoration: none;
             transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(200,90,124,0.3);
+            box-shadow: 0 6px 20px rgba(168,69,106,0.3);
         }
         .btn-back:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(200,90,124,0.4);
+            box-shadow: 0 10px 30px rgba(168,69,106,0.4);
         }
 
         .footer {
@@ -323,7 +323,7 @@
 <body>
 
 <div class="top-nav" style="position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:12px 20px;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 8px rgba(0,0,0,0.06);">
-    <a href="/" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#C85A7C;text-decoration:none;letter-spacing:0.15em;font-weight:600;">ExC CANVAS</a>
+    <a href="/" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#A8456A;text-decoration:none;letter-spacing:0.15em;font-weight:600;">ExC CANVAS</a>
     <a href="/" style="font-size:0.8rem;color:#999;text-decoration:none;">トップに戻る</a>
 </div>
 
@@ -372,7 +372,7 @@
 </div>
 
 <div class="footer">
-    <a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color: #C85A7C; text-decoration: none; opacity: 0.7; font-size: 0.85rem;">感想・お問い合わせはこちら</a><br><br>
+    <a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color: #A8456A; text-decoration: none; opacity: 0.7; font-size: 0.85rem;">感想・お問い合わせはこちら</a><br><br>
     © 2026 ExC CANVAS - Experience Capital Assessment
 </div>
 
@@ -407,7 +407,7 @@ const axisInfo = {
     creative:     { name: '創造的体験',   color: '#FF8A65', desc: '新しいものを生み出す体験' },
     cultural:     { name: '文化的体験',   color: '#4DB6AC', desc: '異文化との接触・視野の拡大' },
     social:       { name: '社会的体験',   color: '#81C784', desc: 'チームや社会との関わり' },
-    emotional:    { name: '感情的体験',   color: '#F06292', desc: '深い感動や感情の揺れ' },
+    emotional:    { name: '感情的体験',   color: '#B8577A', desc: '深い感動や感情の揺れ' },
     spiritual:    { name: '精神的体験',   color: '#9575CD', desc: '人生の意味や価値観の探求' },
     temporal:     { name: '時間的体験',   color: '#4FC3F7', desc: '時間の使い方や長期的な取り組み' },
     spatial:      { name: '空間的体験',   color: '#FFD54F', desc: '場所や環境の変化' },
