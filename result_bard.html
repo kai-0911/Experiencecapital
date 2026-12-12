@@ -737,6 +737,16 @@
             .axes-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
         }
 
+    
+        .rating-section { max-width: 560px; margin: 10px auto 40px; padding: 28px 20px; text-align: center; background: #fff; border-radius: 16px; }
+        .rating-title { font-family: 'Shippori Mincho', serif; font-size: 1rem; color: #555; margin-bottom: 6px; }
+        .rating-sub { font-size: 0.75rem; color: #999; margin-bottom: 16px; }
+        .rating-btns { display: flex; justify-content: center; gap: 8px; }
+        .rating-btn { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #C85A7C; background: #fff; color: #C85A7C; font-size: 1rem; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .rating-btn:hover, .rating-btn.selected { background: #C85A7C; color: #fff; }
+        .rating-btn:disabled { cursor: default; }
+        .rating-labels { display: flex; justify-content: space-between; max-width: 270px; margin: 8px auto 0; font-size: 0.68rem; color: #aaa; }
+        .rating-thanks { margin-top: 14px; font-size: 0.8rem; color: #C85A7C; min-height: 1.2em; }
     </style>
 </head>
 <body>
@@ -967,6 +977,21 @@
     <div class="share-section fade-in-section">
         <a href="result_experience_capital.html" class="btn-share btn-stats">みんなの体験資本を見る</a>
         <a href="/" class="btn-share btn-restart">もう一度診断する</a>
+    </div>
+
+    <!-- 当たっている？評価 -->
+    <div class="rating-section" id="ratingSection">
+        <div class="rating-title">この結果は、当たっていましたか？</div>
+        <div class="rating-sub">今後の改善に使わせていただきます（任意）</div>
+        <div class="rating-btns">
+            <button class="rating-btn" onclick="sendRating(1,this)">1</button>
+            <button class="rating-btn" onclick="sendRating(2,this)">2</button>
+            <button class="rating-btn" onclick="sendRating(3,this)">3</button>
+            <button class="rating-btn" onclick="sendRating(4,this)">4</button>
+            <button class="rating-btn" onclick="sendRating(5,this)">5</button>
+        </div>
+        <div class="rating-labels"><span>当たっていない</span><span>とても当たっている</span></div>
+        <div class="rating-thanks" id="ratingThanks"></div>
     </div>
 
     <!-- フッター -->
@@ -1498,5 +1523,18 @@ window.addEventListener('load', () => {
 });
 </script>
 
+<script>
+function sendRating(v, el) {
+    var sid = new URLSearchParams(location.search).get('sid') || '';
+    document.querySelectorAll('.rating-btn').forEach(function(b){ b.disabled = true; b.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('ratingThanks').textContent = 'ありがとうございました';
+    if (!sid) return; // 診断を経ずに開いた場合は送信しない
+    var anon = ''; try { anon = localStorage.getItem('exc_anon_id') || ''; } catch(e) {}
+    var payload = {kind:'rating', sessionId:sid, anonId:anon, characterName:characterName, rating:v, submittedAt:new Date().toISOString()};
+    fetch('https://script.google.com/macros/s/AKfycbwNOCM1DMMRMMexb-zHfryomi4wCFSgH8f5eISSTuo6ZwJitX-2C9u8mXbMNzguXSzUfA/exec',
+        {method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+}
+</script>
 </body>
 </html>

@@ -245,6 +245,8 @@
             box-shadow: 0 6px 20px rgba(232,107,143,0.3);
             -webkit-tap-highlight-color: transparent;
         }
+        .privacy-note { margin-top: 18px; max-width: 300px; font-size: 0.68rem; line-height: 1.7; color: #999; text-align: center; }
+        .privacy-note a { color: #999; text-decoration: underline; white-space: nowrap; }
         /* カードスワイプアニメ */
         .q-card.swipe-left { animation: swipeLeft 0.35s ease forwards; }
         .q-card.swipe-right { animation: swipeRight 0.35s ease forwards; }
@@ -446,6 +448,7 @@
     </div>
     <div class="guide-sub">ボタンタップでも回答できます</div>
     <button class="guide-start-btn" onclick="dismissGuide()">はじめる</button>
+    <div class="privacy-note">回答は個人を特定しない形で、診断の改善・統計の公開・研究や出版物での統計的な利用に使います。<a href="privacy.html" target="_blank">プライバシーについて</a></div>
 </div>
 
 <div class="nav">
@@ -538,6 +541,27 @@ let currentIndex = 0;
 let answers = {};
 let demoData = {};
 const diagnosisStartTime = Date.now();
+// ===== データ収集の補助（ニックネームは送信しない） =====
+const LOGIC_VERSION = 'v1.0-hybrid75';
+const SESSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+function getAnonId() {
+    try {
+        let id = localStorage.getItem('exc_anon_id');
+        if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); localStorage.setItem('exc_anon_id', id); }
+        return id;
+    } catch (e) { return ''; }
+}
+function getSource() {
+    try {
+        const q = new URLSearchParams(location.search);
+        if (q.get('utm_source')) return q.get('utm_source');
+        if (q.get('src')) return q.get('src');
+        const saved = sessionStorage.getItem('exc_source'); if (saved) return saved;
+        if (document.referrer) { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) return h; }
+    } catch (e) {}
+    return 'direct';
+}
+
 
 function getPhase() {
     if (currentIndex < capitalQuestions.length) return 'capital';
@@ -960,9 +984,13 @@ function sendToGoogleSheets(data) {
     if (total===0) return;
     const ua=navigator.userAgent; let device='PC';
     if(/iPhone|iPad|iPod/i.test(ua))device='iOS'; else if(/Android/i.test(ua))device='Android';
-    const payload = {characterName:data.typeName,typeKey:data.typeKey,gender:data.gender,ageGroup:data.ageGroup,
-        nickname:demoData.nickname||'',
-        ...Object.fromEntries(Object.entries(scores)),device,elapsedSeconds:Math.round((Date.now()-diagnosisStartTime)/1000)};
+    const nQ = capitalQuestions.length + typeQuestions.length;
+    const answerList = Array.from({length:nQ},(_,i)=> (answers[i]===undefined ? '' : answers[i]));
+    const payload = {kind:'result', logicVersion:LOGIC_VERSION, sessionId:SESSION_ID, anonId:getAnonId(),
+        submittedAt:new Date().toISOString(),
+        characterName:data.typeName,typeKey:data.typeKey,gender:data.gender,ageGroup:data.ageGroup,
+        ...Object.fromEntries(Object.entries(scores)),device,elapsedSeconds:Math.round((Date.now()-diagnosisStartTime)/1000),
+        source:getSource(), answers:answerList.join(',')};
     const URL='https://script.google.com/macros/s/AKfycbwNOCM1DMMRMMexb-zHfryomi4wCFSgH8f5eISSTuo6ZwJitX-2C9u8mXbMNzguXSzUfA/exec';
     fetch(URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(e=>console.error('送信エラー:',e));
 }
@@ -973,6 +1001,7 @@ function goToResult() {
     const params = new URLSearchParams();
     Object.entries(r.capitalScores).forEach(([k,v])=>params.append(k,v));
     if (demoData.nickname) params.append('nickname', demoData.nickname);
+    params.append('sid', SESSION_ID);
     window.location.href = page + '?' + params.toString();
 }
 
