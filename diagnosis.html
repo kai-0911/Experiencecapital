@@ -649,9 +649,9 @@ function render() {
             <div class="q-card" id="qCard">
                 <div class="q-text">${q.q}</div>
                 <div class="answer-list">
-                    <button class="answer-btn${sel(0)}" onclick="answer3(0,this)"><span class="key">1</span>ない</button>
+                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">1</span>はっきり覚えている</button>
                     <button class="answer-btn${sel(1)}" onclick="answer3(1,this)"><span class="key">2</span>なんとなく覚えている</button>
-                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">3</span>はっきり覚えている</button>
+                    <button class="answer-btn${sel(0)}" onclick="answer3(0,this)"><span class="key">3</span>ない</button>
                 </div>
             </div>
             <p class="q-note">あまり考え込まず、直感で答えてください</p>`;
@@ -725,7 +725,7 @@ document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     const phase = getPhase();
     const n = parseInt(e.key, 10);
-    if (phase === 'capital' && n >= 1 && n <= 3) { const b = document.querySelectorAll('.answer-btn')[n-1]; answer3(n - 1, b); }
+    if (phase === 'capital' && n >= 1 && n <= 3) { const b = document.querySelectorAll('.answer-btn')[n-1]; answer3(3 - n, b); }
     else if (phase === 'type' && n >= 1 && n <= 2) { const b = document.querySelectorAll('.answer-btn')[n-1]; answer2(n - 1, b); }
     else if (e.key === 'Backspace' && currentIndex > 0) { goBack(); }
 });
