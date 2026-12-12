@@ -643,15 +643,15 @@ function render() {
         area.innerHTML = `
             <div class="q-hint">
                 <p class="q-hint-lead">思い出せる度合いで選んでください</p>
-                <p><b>情景や感覚まで思い出せる</b>＝景色や気持ちがすぐ浮かぶ</p>
-                <p><b>なんとなく覚えている</b>＝細かくは思い出せない</p>
+                <p><b>はっきり覚えている</b>＝情景や感覚まで、すぐに思い出せる</p>
+                <p><b>なんとなく覚えている</b>＝あった気はするが、細かくは思い出せない</p>
             </div>
             <div class="q-card" id="qCard">
                 <div class="q-text">${q.q}</div>
                 <div class="answer-list">
                     <button class="answer-btn${sel(0)}" onclick="answer3(0,this)"><span class="key">1</span>ない</button>
                     <button class="answer-btn${sel(1)}" onclick="answer3(1,this)"><span class="key">2</span>なんとなく覚えている</button>
-                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">3</span>情景や感覚まで思い出せる</button>
+                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">3</span>はっきり覚えている</button>
                 </div>
             </div>
             <p class="q-note">あまり考え込まず、直感で答えてください</p>`;
