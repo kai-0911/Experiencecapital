@@ -495,55 +495,55 @@
 const capitalQuestions = [
     { q: "スポーツや運動、ダンスなどで大会に出たり、毎日練習するほどのめり込んだ経験はありますか？", axis: "physical" },
     { q: "忘れられないほど体力の限界に挑んだ経験はありますか？", axis: "physical" },
-    { q: "「あの味が忘れられない」と今でも思い出す食事や、あるいは鳥肌が立つほどの音楽体験はありますか？", axis: "physical" },
+    { q: "サウナや温泉、冷たい海や川など、全身の感覚が研ぎ澄まされるような体験に夢中になったことはありますか？", axis: "physical" },
     { q: "寝食を忘れるほど、学びや研究に没頭した経験はありますか？", axis: "intellectual" },
     { q: "難しい問題・概念について熟考した結果、深く理解できた時の喜びを経験したことはありますか？", axis: "intellectual" },
     { q: "専門書を読んだり人に会いに行くなど、一つのテーマを徹底的に追究した経験はありますか？", axis: "intellectual" },
     { q: "自発的に何か新しいもの（企画、作品、アイデアなど）を形にした経験はありますか？", axis: "creative" },
-    { q: "映画・音楽・絵画などで、しばらく頭から離れないほど心を奪われた作品はありますか？", axis: "creative" },
+    { q: "絵・文章・料理・写真など、手を動かして何かをつくることに夢中になった経験はありますか？", axis: "creative" },
     { q: "自分なりの工夫やアレンジで、周囲に驚かれたり評価された経験はありますか？", axis: "creative" },
     { q: "異なる文化や価値観に触れて、自分の常識が揺さぶられた経験はありますか？", axis: "cultural" },
     { q: "海外や異なる文化圏で一定期間暮らした経験はありますか？", axis: "cultural" },
-    { q: "自分のルーツや育った文化について深く考えたり、知ろうとした経験はありますか？", axis: "cultural" },
+    { q: "映画・音楽・絵画・舞台などで、しばらく頭から離れないほど心を奪われた作品はありますか？", axis: "cultural" },
     { q: "自分の役割がチームや社会に確かに貢献していると強く実感した経験はありますか？", axis: "social" },
     { q: "チームで大きなことを成し遂げた経験はありますか？", axis: "social" },
     { q: "学校や職場以外で、自発的にコミュニティに参加した経験はありますか？", axis: "social" },
     { q: "怒り・悲しみ・不安などの感情に圧倒され、自分と深く向き合わざるを得なかった経験はありますか？", axis: "emotional" },
-    { q: "人生のどん底のような絶望を経験したことはありますか？", axis: "emotional" },
+    { q: "立ち直るまでに長い時間がかかるほど、つらい時期を過ごしたことはありますか？", axis: "emotional" },
     { q: "涙が止まらないほどの感動や、心が震えるような体験をしたことはありますか？", axis: "emotional" },
     { q: "人生や生きる意味について真剣に向き合った経験はありますか？", axis: "spiritual" },
-    { q: "大切な人との死別や離別が、自分の生き方に大きな影響を与えた経験はありますか？", axis: "spiritual" },
+    { q: "大切な人やものとの別れが、自分の生き方を見つめ直すきっかけになった経験はありますか？", axis: "spiritual" },
     { q: "瞑想・祈り・内省など、静かに自分と向き合う時間を持ったことはありますか？", axis: "spiritual" },
     { q: "長い年月をかけて何かを達成した経験はありますか？", axis: "temporal" },
     { q: "あえて遠回りや寄り道をしたことが、結果的に自分の財産になった経験はありますか？", axis: "temporal" },
-    { q: "「あの経験がなければ今の自分はいない」と思えるような成長体験はありますか？", axis: "temporal" },
-    { q: "住む場所や環境が大きく変わった経験はありますか？", axis: "spatial" },
+    { q: "何年も続けている習慣や、長く通い続けている場所・関係はありますか？", axis: "temporal" },
+    { q: "引っ越しや転校・転勤などで、住む場所が大きく変わった経験はありますか？", axis: "spatial" },
     { q: "一人旅で、まったく知らない土地に飛び込んだ経験はありますか？", axis: "spatial" },
     { q: "ある場所での体験が忘れられず、何度も足を運んだ経験はありますか？", axis: "spatial" },
     { q: "予期せぬ出来事がきっかけで、人生が大きく動いた経験はありますか？", axis: "serendipity" },
     { q: "たまたま隣にいた人、たまたま見た情報など、偶然の出会いがその後の人生に繋がった経験はありますか？", axis: "serendipity" },
     { q: "予定が狂ったおかげで、むしろ良い結果になった経験はありますか？", axis: "serendipity" },
     { q: "自然の中で、人生観が変わるほどの圧倒的な景色や体験に出会ったことはありますか？", axis: "natural" },
-    { q: "台風・地震・大雪など、自然の脅威を身をもって体験したことはありますか？", axis: "natural" },
+    { q: "キャンプや登山など、自然の中で寝泊まりした経験はありますか？", axis: "natural" },
     { q: "動物や植物を育てることに、深く心を満たされた経験はありますか？", axis: "natural" },
-    { q: "お金について強く不安を感じたことはありますか？", axis: "economic" },
+    { q: "自分で値段をつけて、ものやサービスを売った経験（フリマ、副業、商売など）はありますか？", axis: "economic" },
     { q: "大きな経済的決断（投資、転職、起業、家の購入など）をした経験はありますか？", axis: "economic" },
-    { q: "お金の使い方で、大きな後悔または大きな満足を感じた経験はありますか？", axis: "economic" },
+    { q: "お金をかけるより、自分で手間をかけることを選んで満足した経験はありますか？", axis: "economic" },
 ];
 
 const typeQuestions = [
-    { q: "これまでの人生で、よりエネルギーを得てきたのは？", left: "一人の静かな時間", right: "人と過ごす時間", typeAxis: "ie" },
-    { q: "困難な問題に直面した時、これまでより多く選んできた方法は？", left: "まず一人で考える", right: "まず誰かに相談する", typeAxis: "ie" },
-    { q: "新しい環境に入った時、どちらの行動が多いですか？", left: "まず周りを観察する", right: "すぐ人に話しかける", typeAxis: "ie" },
-    { q: "これまでの人生で、より充実感を感じてきたのは？", left: "計画通りに進んだ時", right: "臨機応変に動けた時", typeAxis: "of" },
+    { q: "疲れ切ったとき、あなたを回復させてきたのは？", left: "一人で過ごした静かな時間", right: "誰かと過ごしたにぎやかな時間", typeAxis: "ie" },
+    { q: "大きな壁にぶつかったとき、乗り越えるきっかけになったのは？", left: "一人で考え抜いた時間", right: "誰かに話を聞いてもらった時間", typeAxis: "ie" },
+    { q: "新しい環境で居場所ができたとき、多かったのは？", left: "まず周りをよく観察してから、なじんでいった", right: "まず自分から話しかけて、なじんでいった", typeAxis: "ie" },
+    { q: "物事がうまくいったとき、決め手になったことが多いのは？", left: "前もって立てた計画や準備", right: "その場での判断や切り替え", typeAxis: "of" },
     { q: "日常生活において、これまでより強くストレスを感じたのは？", left: "予定が崩れる時", right: "ルールに縛られる時", typeAxis: "of" },
-    { q: "旅行するなら、どちらかといえば？", left: "しっかり計画を立てる", right: "行き当たりばったり", typeAxis: "of" },
-    { q: "休日や自由な時間は、どちらかといえばどのように過ごすことが多いですか？", left: "内面を豊かにする時間", right: "外に出て体験する時間", typeAxis: "sm" },
-    { q: "振り返ってみて、どちらの方が充実感を感じることが多かったですか？", left: "深く理解・納得した時", right: "目に見える成果を得た時", typeAxis: "sm" },
-    { q: "あなたにとっての「成功」に近いのは？", left: "内面の成長や気づき", right: "具体的な達成や評価", typeAxis: "sm" },
-    { q: "これまでより多く経験してきたのは？", left: "一人で道を切り開く", right: "人と共に歩む", typeAxis: "ir" },
+    { q: "満足感が大きかった旅は、どちらが多いですか？", left: "計画どおりに回れた旅", right: "予定外の出来事があった旅", typeAxis: "of" },
+    { q: "心から満たされたと感じたのは、どちらの瞬間？", left: "深く理解したり、腑に落ちたりした瞬間", right: "目に見える成果を手にした瞬間", typeAxis: "sm" },
+    { q: "努力が報われたと感じたのは、どちらのとき？", left: "自分の内側が成長したと気づいたとき", right: "結果や評価として形になったとき", typeAxis: "sm" },
+    { q: "これまでで、ほめられて特にうれしかったのは？", left: "考え方や物の見方をほめられたとき", right: "出した成果や結果をほめられたとき", typeAxis: "sm" },
+    { q: "何かを成し遂げたとき、多かったのは？", left: "一人で道を切り開いた", right: "仲間と力を合わせた", typeAxis: "ir" },
     { q: "人間関係において、これまでより強くストレスを感じたのは？", left: "自由を制限される時", right: "孤立を感じる時", typeAxis: "ir" },
-    { q: "大きな決断をする時、これまでより多く選んできたのは？", left: "自分の直感を信じる", right: "周囲の意見を大切にする", typeAxis: "ir" },
+    { q: "大きな選択で、最後の決め手になってきたのは？", left: "自分の直感", right: "身近な人の意見", typeAxis: "ir" },
 ];
 
 const totalQuestions = capitalQuestions.length + typeQuestions.length + 1; // 36 + 12 + 属性 = 49
@@ -554,7 +554,7 @@ let answers = {};
 let demoData = {};
 const diagnosisStartTime = Date.now();
 // ===== データ収集の補助（ニックネームは送信しない） =====
-const LOGIC_VERSION = 'v1.0-hybrid75';
+const LOGIC_VERSION = 'v2.0-exp-questions';
 const SESSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
 function getAnonId() {
     try {
@@ -640,8 +640,8 @@ function render() {
                 <div class="q-text">${q.q}</div>
                 <div class="answer-list">
                     <button class="answer-btn${sel(0)}" onclick="answer3(0,this)"><span class="key">1</span>ない</button>
-                    <button class="answer-btn${sel(1)}" onclick="answer3(1,this)"><span class="key">2</span>うっすら覚えている</button>
-                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">3</span>はっきりある</button>
+                    <button class="answer-btn${sel(1)}" onclick="answer3(1,this)"><span class="key">2</span>なんとなく覚えている</button>
+                    <button class="answer-btn${sel(2)}" onclick="answer3(2,this)"><span class="key">3</span>情景や感覚まで思い出せる</button>
                 </div>
             </div>`;
     } else if (phase === 'type') {
