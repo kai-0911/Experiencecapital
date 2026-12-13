@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ c.name }} - ExC（エクシー）</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Shippori+Mincho:wght@400;700&display=swap');
+
+        :root {
+            --primary: {{ c.primary }};
+            --primary-dark: {{ c.primary_dark }};
+            --accent: {{ c.accent }};
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Shippori Mincho', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf0 100%);
+            color: #333;
+            line-height: 1.8;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ヘッダー - キャラクターカラー */
+        .top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+        .top-nav-logo { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: #A8456A; text-decoration: none; font-weight: 600; letter-spacing: 0.1em; }
+        .top-nav-right { display: flex; align-items: center; gap: 12px; }
+        .top-nav-link { font-size: 0.75rem; color: #666; text-decoration: none; }
+        .top-nav-link:hover { color: #A8456A; }
+
+        .header {
+            background: {{ c.header_bg }};
+            color: #fff;
+            padding: 120px 40px 30px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            margin-bottom: 60px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+        }
+
+        .character-icon {
+            display: none;
+        }
+
+        .character-name-hero {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .character-name-en-hero {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* キャラクター画像セクション */
+        .character-visual {
+            padding: 110px 40px {{ c.visual_pad_bottom }};
+            text-align: center;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .character-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
+            opacity: 0.1;
+        }
+
+        .character-img {
+            width: 600px;
+            height: 600px;
+            object-fit: contain;
+            margin: 0 auto 5px;
+            filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.15));
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* フルワイド画像セクション */
+        .fullwidth-image-section {
+            width: 100%;
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        .fullwidth-image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom, #fff, transparent);
+            z-index: 1;
+        }
+
+        .fullwidth-image-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, #fff, transparent);
+            z-index: 1;
+        }
+
+        .fullwidth-image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 4軸スペクトラム表示 */
+        .axes-spectrum {
+            padding: 40px 20px 10px;
+            background: #fff;
+            text-align: center;
+        }
+        .axes-spectrum-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .axis-row {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .axis-pole {
+            font-size: 0.95rem;
+            padding: 10px 18px;
+            border-radius: 100px;
+            letter-spacing: 0.08em;
+            font-weight: 400;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .axis-pole.active {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+        .axis-pole.inactive {
+            background: transparent;
+            color: #ccc;
+        }
+        .axis-divider {
+            width: 16px;
+            height: 1px;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        /* 4軸表示 */
+        .axes-section {
+            padding: 60px 40px;
+            background: #fff;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+        }
+
+        .axes-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .axis-card {
+            background: var(--primary);
+            color: #fff;
+            padding: 18px 35px;
+            border-radius: 100px;
+            text-align: center;
+            flex: 0 0 auto;
+            box-shadow: 0 4px 15px rgba(62, 78, 97, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .axis-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(62, 78, 97, 0.3);
+        }
+
+        .axis-label {
+            display: none;
+        }
+
+        .axis-value {
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        /* レーダーチャート */
+        .chart-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #fafbfc 0%, #f5f7fa 100%);
+        }
+
+
+
+
+
+        
+        .radar-wrap {
+            max-width: 400px;
+            margin: 0 auto 30px;
+            display: flex; justify-content: center;
+        }
+        #radarCanvas { width: 100%; max-width: 380px; height: auto; }
+        .reading-section {
+            padding: 60px 30px; max-width: 700px; margin: 0 auto;
+        }
+        .reading-title {
+            font-size: 1.3rem; font-weight: 700; color: #4A5D7C;
+            text-align: center; margin-bottom: 40px; letter-spacing: 0.05em;
+        }
+        .reading-block {
+            margin-bottom: 35px; padding: 25px 28px; background: #fff;
+            border-radius: 16px; border-left: 4px solid #E2BACB;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .reading-block.unexplored { border-left-color: #B8D4E3; }
+        .reading-block.balance { border-left-color: #D1C4E9; }
+        .reading-axes {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+        }
+        .reading-axis-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .reading-axis-tag.high { background: rgba(226,186,203,0.2); color: #A8456A; }
+        .reading-axis-tag.low { background: rgba(184,212,227,0.2); color: #5A8AAC; }
+        .reading-text { font-size: 0.92rem; line-height: 2.0; color: #555; }
+        .reading-summary {
+            text-align: center; padding: 30px;
+            background: linear-gradient(135deg, rgba(226,186,203,0.08), rgba(184,212,227,0.08));
+            border-radius: 16px; margin-top: 10px;
+        }
+        .reading-summary-text { font-size: 1.0rem; line-height: 2.0; color: #555; font-weight: 500; }
+        
+        /* 相性キャラ */
+        .compat-section {
+            padding: 60px 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .compat-title {
+            font-size: 1.3rem; font-weight: 700; color: #4A5D7C;
+            text-align: center; margin-bottom: 40px; letter-spacing: 0.05em;
+        }
+        .compat-cards {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+        }
+        .compat-card {
+            background: #fff; border-radius: 16px; padding: 28px 20px;
+            text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s; cursor: pointer; text-decoration: none;
+            display: block;
+        }
+        .compat-card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .compat-label {
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+            margin-bottom: 16px; padding: 4px 12px; border-radius: 12px;
+            display: inline-block;
+        }
+        .compat-label.good { background: rgba(226,186,203,0.15); color: #A8456A; font-size: 0.65rem; }
+        .compat-label.opposite { background: rgba(184,212,227,0.15); color: #5A8AAC; font-size: 0.65rem; }
+        .compat-img {
+            width: 100px; height: 100px; object-fit: contain; margin: 0 auto 12px;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(168,69,106,0.15));
+        }
+        .compat-name {
+            font-size: 0.95rem; font-weight: 700; color: #333; margin-bottom: 4px;
+        }
+        .compat-name-en {
+            font-size: 0.65rem; color: #aaa; letter-spacing: 0.08em;
+        }
+        .compat-desc {
+            font-size: 0.78rem; color: #888; line-height: 1.7; margin-top: 12px;
+        }
+
+        .share-card-section {
+            padding: 60px 20px; text-align: center;
+            background: linear-gradient(135deg, #fafbfc 0%, #f5f7fa 100%);
+        }
+        .share-card-title {
+            font-size: 1.1rem; color: #888; margin-bottom: 30px; letter-spacing: 0.08em;
+        }
+        .share-card-preview {
+            display: inline-block; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12); margin-bottom: 30px;
+        }
+        #shareCanvas { display: block; width: 320px; height: 530px; }
+        .share-buttons {
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+        .share-btn {
+            padding: 14px 32px; border-radius: 100px; font-size: 0.9rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+            text-decoration: none; border: none;
+            font-family: 'Shippori Mincho', serif; letter-spacing: 0.05em;
+        }
+        .share-btn-download { background: var(--primary); color: #fff; }
+        .share-btn-download:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(74,93,124,0.3); }
+        .share-btn-x { background: #000; color: #fff; }
+        .share-btn-x:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+        /* 詳細セクション */
+        .detail-section {
+            padding: 0;
+            background: #fff;
+        }
+
+        .detail-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .detail-item {
+            margin-bottom: 60px;
+            padding: 40px;
+            background: #fff;
+            border-radius: 2px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .detail-item:last-child {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-left: none;
+            padding: 60px 50px;
+            margin-top: 80px;
+            box-shadow: 0 30px 80px rgba(74, 93, 124, 0.3);
+            border-radius: 4px;
+        }
+
+        .detail-item:last-child h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .detail-item:last-child h3::before {
+            content: '💡 ';
+        }
+
+        .detail-item:last-child p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            line-height: 2.2;
+        }
+
+        .detail-item h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .detail-item.is-visible h3 {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .detail-item p {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: #555;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease-out 0.2s;
+        }
+
+        .detail-item.is-visible p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* 体験資本マップ */
+        .radar-recap {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: #fafbfc;
+        }
+        .radar-recap-title {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 0.08em;
+        }
+        #radarCanvas2 { width: 100%; max-width: 340px; height: auto; }
+
+        /* シェアボタン */
+        .share-section {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #fafbfc 0%, #f5f7fa 100%);
+        }
+
+        .btn-share {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            font-size: 1.1rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-stats { background: #fff; color: #A8456A; border: 2px solid #A8456A; }
+        .btn-stats:hover { background: #A8456A; color: #fff; }
+        .btn-share:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 93, 124, 0.3);
+        }
+
+        .btn-restart {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-restart:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+
+        /* 仕事で体験資本を活かす方法 セクション */
+        .work-section {
+            background: #fafbfc;
+            padding: 100px 0 60px;
+        }
+        .work-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .work-main-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 70px;
+            letter-spacing: 0.08em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+        .work-block {
+            margin-bottom: 60px;
+        }
+        .work-block-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 16px;
+            border-left: 3px solid var(--primary);
+            letter-spacing: 0.05em;
+        }
+        .work-block-text {
+            font-size: 1rem;
+            line-height: 2.1;
+            color: #555;
+        }
+        .work-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .work-list li {
+            font-size: 1rem;
+            line-height: 2.1;
+            color: #555;
+            padding: 10px 0 10px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        .work-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.5;
+        }
+        .work-list li:last-child {
+            border-bottom: none;
+        }
+        .work-subblock {
+            margin-bottom: 30px;
+        }
+        .work-subblock-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .work-compat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .work-compat-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border-left: 3px solid var(--accent);
+        }
+        .work-compat-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .work-compat-desc {
+            font-size: 0.92rem;
+            line-height: 1.9;
+            color: #666;
+        }
+        .work-compat-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 10px;
+            background: rgba(166,153,191,0.12);
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .work-inner { padding: 0 20px; }
+            .work-main-title { font-size: 1.2rem; margin-bottom: 50px; }
+            .work-block-title { font-size: 1rem; }
+            .work-block-text, .work-list li { font-size: 0.9rem; }
+            .work-compat-item { padding: 18px; }
+        }
+
+        /* フッター */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* スクロールアニメーション */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* モバイル最適化 */
+        @media (max-width: 768px) {
+            .top-nav { padding: 10px 15px; }
+            .top-nav-logo { font-size: 0.9rem; }
+            .top-nav-link { font-size: 0.7rem; }
+            .top-nav-right { gap: 8px; }
+            
+            .header { padding: 80px 20px 60px; }
+            .logo { font-size: 0.75rem; margin-bottom: 30px; }
+            .character-name-hero { font-size: 2.2rem; margin-bottom: 12px; }
+            .character-name-en-hero { font-size: 0.75rem; }
+            
+{% if c.extra_mobile_css %}            .axes-spectrum { padding: 25px 10px 5px; }
+            .axes-spectrum-grid { gap: 8px; }
+            .axis-pole { font-size: 0.75rem; padding: 7px 12px; }
+            .axis-divider { width: 10px; }
+{% endif %}            .character-visual { padding: 60px 20px 20px; }
+            .character-img { width: 280px; height: 280px; }
+            .tagline { font-size: 0.85rem; padding: 0 10px; }
+            
+            .axes-section { padding: 40px 15px; }
+            .section-title { font-size: 1.1rem; }
+            .axes-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .axis-card { padding: 12px; }
+            .axis-value { font-size: 1rem; }
+            
+            .chart-section { padding: 40px 15px; }
+            .reading-section { padding: 40px 15px; }
+            .reading-block { padding: 20px 18px; }
+            .reading-title { font-size: 1.1rem; }
+            
+        /* 相性キャラ */
+        .compat-section {
+            padding: 60px 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .compat-title {
+            font-size: 1.3rem; font-weight: 700; color: #4A5D7C;
+            text-align: center; margin-bottom: 40px; letter-spacing: 0.05em;
+        }
+        .compat-cards {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+        }
+        .compat-card {
+            background: #fff; border-radius: 16px; padding: 28px 20px;
+            text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s; cursor: pointer; text-decoration: none;
+            display: block;
+        }
+        .compat-card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .compat-label {
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+            margin-bottom: 16px; padding: 4px 12px; border-radius: 12px;
+            display: inline-block;
+        }
+        .compat-label.good { background: rgba(226,186,203,0.15); color: #A8456A; font-size: 0.65rem; }
+        .compat-label.opposite { background: rgba(184,212,227,0.15); color: #5A8AAC; font-size: 0.65rem; }
+        .compat-img {
+            width: 100px; height: 100px; object-fit: contain; margin: 0 auto 12px;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(168,69,106,0.15));
+        }
+        .compat-name {
+            font-size: 0.95rem; font-weight: 700; color: #333; margin-bottom: 4px;
+        }
+        .compat-name-en {
+            font-size: 0.65rem; color: #aaa; letter-spacing: 0.08em;
+        }
+        .compat-desc {
+            font-size: 0.78rem; color: #888; line-height: 1.7; margin-top: 12px;
+        }
+
+        .share-card-section { padding: 40px 15px; }
+
+                
+            .detail-section { padding: 0; }
+            .detail-content { padding: 40px 20px; }
+            .detail-item { padding: 25px; margin-bottom: 40px; }
+            .detail-item h3 { font-size: 1rem; }
+            .detail-item p { font-size: 0.85rem; }
+            
+            .fullwidth-image-section img { width: 100%; height: auto; }
+            
+            .share-section { padding: 40px 20px; }
+            .btn-share { padding: 14px 30px; font-size: 0.85rem; width: 100%; max-width: 300px; }
+            
+            .footer { font-size: 0.7rem; padding: 30px 15px; }
+        }
+        
+        @media (max-width: 480px) {
+            .header { padding: 70px 15px 50px; }
+            .character-name-hero { font-size: 1.8rem; }
+            .character-img { width: 220px; height: 220px; }
+            .axes-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        }
+
+    
+        .rating-section { max-width: 560px; margin: 10px auto 40px; padding: 28px 20px; text-align: center; background: #fff; border-radius: 16px; }
+        .rating-title { font-family: 'Shippori Mincho', serif; font-size: 1rem; color: #555; margin-bottom: 6px; }
+        .rating-sub { font-size: 0.75rem; color: #999; margin-bottom: 16px; }
+        .rating-btns { display: flex; justify-content: center; gap: 8px; }
+        .rating-btn { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #A8456A; background: #fff; color: #A8456A; font-size: 1rem; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .rating-btn:hover, .rating-btn.selected { background: #A8456A; color: #fff; }
+        .rating-btn:disabled { cursor: default; }
+        .rating-labels { display: flex; justify-content: space-between; max-width: 270px; margin: 8px auto 0; font-size: 0.68rem; color: #aaa; }
+        .rating-thanks { margin-top: 14px; font-size: 0.8rem; color: #A8456A; min-height: 1.2em; }
+    
+        /* ===== ExC ロゴ（横組み） ===== */
+        .exc-lockup { display: inline-flex; align-items: center; gap: 9px; line-height: 1; vertical-align: middle; }
+        .exc-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #A8456A; letter-spacing: 0.04em; }
+        .exc-sub { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid #e3d9dd; padding-left: 9px; text-align: left; }
+        .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
+        .exc-en em { font-style: normal; color: #A8456A; }
+        .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ヘッダー -->
+    <div class="top-nav">
+        <a href="/" class="top-nav-logo"><span class="exc-lockup"><span class="exc-mark">ExC</span><span class="exc-sub"><span class="exc-en"><em>Ex</em>perience <em>C</em>apital</span><span class="exc-ja">エクシー ｜ 体験資本</span></span></span></a>
+        <div class="top-nav-right">
+            <a href="result_experience_capital.html" class="top-nav-link">みんなの体験資本</a>
+            <a href="/" class="top-nav-link">トップに戻る</a>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="logo">ExC ｜ Experience Capital</div>
+        <h1 class="character-name-hero">{{ c.name }}</h1>
+        <p class="character-name-en-hero">{{ c.name_en }}</p>
+    </div>
+
+    <!-- 4軸スペクトラム -->
+    <div class="axes-spectrum fade-in-section">
+        <div class="axes-spectrum-grid">
+{% for pair in axis_pairs %}            <div class="axis-row">
+                <span class="axis-pole {{ 'active' if pair[0] in c.axes else 'inactive' }}">{{ pair[0] }}</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole {{ 'active' if pair[1] in c.axes else 'inactive' }}">{{ pair[1] }}</span>
+            </div>
+{% endfor %}        </div>
+    </div>
+
+    <!-- キャラクター画像 -->
+    <div class="character-visual fade-in-section">
+        <img class="character-img" crossorigin="anonymous" src="{{ c.img }}" alt="{{ c.name }}">
+        <p class="tagline">{{ c.tagline }}</p>
+    </div>
+
+    <!-- 4軸表示 -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">あなたの4つの軸</h2>
+        <div class="axes-grid">
+{% for ax in c.axes %}            <div class="axis-card">
+                <div class="axis-value">{{ ax }}</div>
+            </div>
+{% endfor %}        </div>
+    </div>
+
+
+    <!-- 体験資本マップ -->
+    <div class="radar-recap fade-in-section">
+        <div class="radar-recap-title">あなたの体験資本のかたち</div>
+        <canvas id="radarCanvas2" width="340" height="340"></canvas>
+    </div>
+
+    <!-- 動的読み解き -->
+    <div class="reading-section fade-in-section" id="readingSection">
+        <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
+        <div id="readingContent"></div>
+    </div>
+    <!-- 詳細情報 -->
+    <div class="detail-section">
+        <div class="detail-content">
+            <div class="detail-item fade-in-section">
+                <h3>キャラクター特徴</h3>
+                <p>{{ c.detail.feature }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>強み</h3>
+                <p>{{ c.detail.strengths }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>副作用</h3>
+                <p>{{ c.detail.side_effects }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>体験から分かるあなたの性格</h3>
+                <p>{{ c.detail.personality }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>体験の傾向</h3>
+                <p>{{ c.detail.tendencies }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>人生に影響を与えた体験</h3>
+                <p>{{ c.detail.influences }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>不足している体験/避けてきた体験</h3>
+                <p>{{ c.detail.avoided }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>あなたの体験から見える人生課題</h3>
+                <p>{{ c.detail.challenge }}</p>
+            </div>
+            <div class="detail-item fade-in-section">
+                <h3>アドバイス</h3>
+                <p>{{ c.detail.advice }}</p>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- 仕事で体験資本を活かす方法 -->
+    <div class="work-section">
+        <div class="work-inner">
+            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
+                <p class="work-block-text">{{ c.work.moment }}</p>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+{% for x in c.work.habits %}                    <li>{{ x }}</li>
+{% endfor %}                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">得意なこと・弱点</h3>
+                
+                <div class="work-subblock">
+                    <div class="work-subblock-title">得意なこと</div>
+                    <ul class="work-list">
+{% for x in c.work.good %}                    <li>{{ x }}</li>
+{% endfor %}                    </ul>
+                </div>
+                
+                <div class="work-subblock">
+                    <div class="work-subblock-title">弱点</div>
+                    <ul class="work-list">
+{% for x in c.work.weak %}                    <li>{{ x }}</li>
+{% endfor %}                    </ul>
+                </div>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+{% for x in c.work.growth %}                    <li>{{ x }}</li>
+{% endfor %}                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">補完しあえるタイプ</h3>
+                <div class="work-compat-list">
+{% for m in c.work.compat %}                    <div class="work-compat-item">
+                        <div class="work-compat-name">{{ m.name }}</div>
+                        <div class="work-compat-desc">{{ m.desc }}</div>
+{% if m.tag %}                        <span class="work-compat-tag">{{ m.tag }}</span>
+{% endif %}                    </div>
+{% endfor %}                </div>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
+                <ul class="work-list">
+{% for x in c.work.cowork %}                    <li>{{ x }}</li>
+{% endfor %}                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相性キャラ -->
+    <div class="compat-section fade-in-section" id="compatSection">
+        <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
+        <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- シェアカード -->
+    <div class="share-card-section fade-in-section">
+        <div class="share-card-title">あなたの結果をシェア</div>
+        <div class="share-card-preview">
+            <canvas id="shareCanvas" width="640" height="1060"></canvas>
+        </div>
+        <div class="share-buttons">
+            <button class="share-btn share-btn-download" onclick="downloadCard()">画像を保存</button>
+            <button class="share-btn share-btn-x" onclick="shareX()">Xでシェア</button>
+        </div>
+    </div>
+
+    <!-- その他リンク -->
+    <div class="share-section fade-in-section">
+        <a href="result_experience_capital.html" class="btn-share btn-stats">みんなの体験資本を見る</a>
+        <a href="/" class="btn-share btn-restart">もう一度診断する</a>
+    </div>
+
+    <!-- 当たっている？評価 -->
+    <div class="rating-section" id="ratingSection">
+        <div class="rating-title">この結果は、当たっていましたか？</div>
+        <div class="rating-sub">今後の改善に使わせていただきます（任意）</div>
+        <div class="rating-btns">
+            <button class="rating-btn" onclick="sendRating(1,this)">1</button>
+            <button class="rating-btn" onclick="sendRating(2,this)">2</button>
+            <button class="rating-btn" onclick="sendRating(3,this)">3</button>
+            <button class="rating-btn" onclick="sendRating(4,this)">4</button>
+            <button class="rating-btn" onclick="sendRating(5,this)">5</button>
+        </div>
+        <div class="rating-labels"><span>当たっていない</span><span>とても当たっている</span></div>
+        <div class="rating-thanks" id="ratingThanks"></div>
+    </div>
+
+    <!-- フッター -->
+    <div class="footer">
+        © 2026 ExC（エクシー）Experience Capital<br>
+        <a href="https://forms.gle/Q7pZL3DfSZDCaCgW7" target="_blank" style="color:#aaa;text-decoration:underline;font-size:0.82rem;">お問い合わせ・フィードバック</a>
+    </div>
+</div>
+
+<script>
+// URLパラメータから体験資本スコアを取得
+const params = new URLSearchParams(window.location.search);
+
+console.log('=== デバッグ: URLパラメータ確認 ===');
+console.log('Full URL:', window.location.href);
+console.log('URLパラメータ一覧:');
+for (let [key, value] of params.entries()) {
+    console.log(`  ${key}: ${value}`);
+}
+
+// URLパラメータがない場合はダミーデータを使用（テスト用）
+const hasParams = params.has('physical') || params.has('intellectual');
+const capitalScores = hasParams ? {
+    physical: parseInt(params.get('physical')) || 0,
+    intellectual: parseInt(params.get('intellectual')) || 0,
+    creative: parseInt(params.get('creative')) || 0,
+    cultural: parseInt(params.get('cultural')) || 0,
+    social: parseInt(params.get('social')) || 0,
+    emotional: parseInt(params.get('emotional')) || 0,
+    spiritual: parseInt(params.get('spiritual')) || 0,
+    temporal: parseInt(params.get('temporal')) || 0,
+    spatial: parseInt(params.get('spatial')) || 0,
+    serendipity: parseInt(params.get('serendipity')) || 0,
+    natural: parseInt(params.get('natural')) || 0,
+    economic: parseInt(params.get('economic')) || 0
+} : {
+    // テスト用ダミーデータ（沈黙の賢者らしいスコア）
+    physical: 1,
+    intellectual: 6,
+    creative: 4,
+    cultural: 3,
+    social: 1,
+    emotional: 3,
+    spiritual: 6,
+    temporal: 4,
+    spatial: 2,
+    serendipity: 2,
+    natural: 3,
+    economic: 2
+};
+
+console.log('体験資本スコア:', capitalScores);
+console.log('合計:', Object.values(capitalScores).reduce((a,b) => a+b, 0));
+const characterName = '{{ c.name }}';
+const characterNameEn = '{{ c.name_en }}';
+
+if (!hasParams) {
+    // 診断経由でない場合、スコア関連セクションを非表示
+    const cs = document.querySelector('.chart-section');
+    const ax = document.querySelector('.axes-section');
+    const rc = document.querySelector('.radar-recap');
+    const rd = document.querySelector('.reading-section');
+    const sc = document.querySelector('.share-card-section');
+    if (cs) cs.style.display = 'none';
+    if (ax) ax.style.display = 'none';
+    if (rc) rc.style.display = 'none';
+    if (rd) rd.style.display = 'none';
+    if (sc) sc.style.display = 'none';
+}
+
+// ニックネーム表示
+const nickname = params.get("nickname");
+if (nickname && hasParams) {
+    document.querySelectorAll(".section-title").forEach(el => {
+        el.textContent = el.textContent.replace("あなたの", nickname + "さんの");
+    });
+}
+
+// レーダーチャート描画
+const radarLabels = {
+    physical:'身体的',intellectual:'知的',creative:'創造的',cultural:'文化的',
+    social:'社会的',emotional:'感情的',spiritual:'精神的',temporal:'時間的',
+    spatial:'空間的',serendipity:'偶発的',natural:'自然的',economic:'経済的'
+};
+const radarKeys = Object.keys(radarLabels);
+const radarColors = ['#E87070','#7AB8E0','#E8B860','#80C890','#B880D0','#E89050','#60B8B0','#D080A0','#7090D0','#C8A060','#70B870','#A0A0C0'];
+
+function drawRadar() {
+    const canvas = document.getElementById('radarCanvas');
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const size = 380;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    canvas.style.width = size + 'px'; canvas.style.height = size + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const cx = size/2, cy = size/2, maxR = 140, n = 12;
+    for (let lv = 1; lv <= 6; lv++) {
+        const r = (lv/6)*maxR;
+        ctx.beginPath();
+        for (let i = 0; i <= n; i++) {
+            const a = (Math.PI*2*i/n)-Math.PI/2;
+            i===0 ? ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)) : ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+        }
+        ctx.closePath(); ctx.strokeStyle = lv===6?'#ccc':'#e8e4df'; ctx.lineWidth = lv===6?1.2:0.8; ctx.stroke();
+    }
+    for (let i = 0; i < n; i++) {
+        const a = (Math.PI*2*i/n)-Math.PI/2;
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+maxR*Math.cos(a),cy+maxR*Math.sin(a));
+        ctx.strokeStyle='#e8e4df'; ctx.lineWidth=0.8; ctx.stroke();
+    }
+    ctx.beginPath();
+    radarKeys.forEach((key,i) => {
+        const r = ((capitalScores[key]||0)/6)*maxR;
+        const a = (Math.PI*2*i/n)-Math.PI/2;
+        i===0 ? ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)) : ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+    });
+    ctx.closePath(); ctx.fillStyle='rgba(184,87,122,0.15)'; ctx.fill();
+    ctx.strokeStyle='rgba(184,87,122,0.6)'; ctx.lineWidth=2; ctx.stroke();
+    radarKeys.forEach((key,i) => {
+        const r = ((capitalScores[key]||0)/6)*maxR;
+        const a = (Math.PI*2*i/n)-Math.PI/2;
+        ctx.beginPath(); ctx.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),4,0,Math.PI*2);
+        ctx.fillStyle=radarColors[i]; ctx.fill();
+    });
+    ctx.font = '11px "Shippori Mincho", serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    radarKeys.forEach((key,i) => {
+        const a = (Math.PI*2*i/n)-Math.PI/2;
+        ctx.fillStyle='#888';
+        ctx.fillText(radarLabels[key], cx+(maxR+22)*Math.cos(a), cy+(maxR+22)*Math.sin(a));
+    });
+}
+
+
+
+// ===== 動的読み解き =====
+const axisLabels = {
+    physical:'身体的体験',intellectual:'知的体験',creative:'創造的体験',cultural:'文化的体験',
+    social:'社会的体験',emotional:'感情的体験',spiritual:'精神的体験',temporal:'時間的体験',
+    spatial:'空間的体験',serendipity:'偶発的体験',natural:'自然的体験',economic:'経済的体験'
+};
+const axisDescHigh = {
+    physical:'身体を動かし、五感を通じて世界を捉える力が豊かです。体験を「頭」ではなく「体」で記憶しているタイプ',
+    intellectual:'知識への飢えが強く、学び・思索を通じて世界を理解しようとする力に溢れています',
+    creative:'既存の枠にとらわれず、自分だけの表現や創造を通じて世界と関わってきた経験が豊富です',
+    cultural:'芸術・文化・歴史との深い接触があり、美的感性や文化的素養が体験として根付いています',
+    social:'人との関わりの中で多くを学び、コミュニティや対人関係を通じた体験が豊かです',
+    emotional:'喜怒哀楽を深く味わい、感情を通じて人生を豊かに経験してきました',
+    spiritual:'人生の意味や信念について深く向き合い、内面的な探求を重ねてきた経験があります',
+    temporal:'時間の使い方に対する意識が高く、過去・現在・未来を俯瞰する視点を持っています',
+    spatial:'場所の移動や新しい環境への適応を通じて、空間的な広がりのある体験を積んでいます',
+    serendipity:'予期せぬ出会いや偶然に身を委ね、計画外の体験を楽しむ力があります',
+    natural:'自然との関わりが深く、生態系や季節の移ろいを通じた体験が豊かです',
+    economic:'経済活動や価値交換の場で多くを経験し、実社会での実践力が備わっています'
+};
+const axisDescLow = {
+    physical:'身体を使った直接的な体験がまだ少なく、五感を通じた世界の味わい方に伸びしろがあります',
+    intellectual:'知的な探求に没頭する機会がまだ少なく、学びの深みに飛び込む余地があります',
+    creative:'創造的な表現の体験がまだ控えめで、自分だけのアウトプットに挑戦する余地があります',
+    cultural:'芸術や文化に触れる機会がまだ少なく、美的体験の世界が広がっています',
+    social:'人との深い関わりの体験がまだ発展途上で、他者を通じた自己発見の可能性があります',
+    emotional:'感情を深く味わう体験がまだ少なく、心が大きく揺さぶられる経験に出会う余地があります',
+    spiritual:'人生の意味や信念への探求がまだ浅く、内面を深く掘り下げる体験の可能性があります',
+    temporal:'時間感覚に関する意識的な体験がまだ少なく、時間との向き合い方を見直す機会があります',
+    spatial:'場所の移動や環境変化の体験がまだ少なく、新しい土地での発見が待っています',
+    serendipity:'計画外の偶然に身を委ねる体験がまだ少なく、予期せぬ出会いの豊かさが待っています',
+    natural:'自然との深い関わりがまだ少なく、自然の中に身を置く体験に大きな可能性があります',
+    economic:'経済的な実践の体験がまだ少なく、お金や価値の流れの中に飛び込む余地があります'
+};
+
+{
+    const entries = Object.entries(capitalScores).sort((a,b) => b[1] - a[1]);
+    const top3 = entries.slice(0, 3);
+    const bottom3 = entries.slice(-3).reverse();
+    const total = entries.reduce((s,[,v]) => s+v, 0);
+    const avg = total / 12;
+    const sec = document.getElementById('readingSection');
+    const content = document.getElementById('readingContent');
+    if (nickname) document.getElementById('readingTitle').textContent = nickname + 'さんの体験資本を読み解く';
+    let html = '';
+    html += '<div class="reading-block"><div class="reading-axes">';
+    top3.forEach(([k,v]) => { html += '<span class="reading-axis-tag high">' + axisLabels[k] + '</span>'; });
+    html += '</div><p class="reading-text">' + axisDescHigh[top3[0][0]] + '。';
+    if (top3[1][1] >= 4) html += 'さらに、' + axisDescHigh[top3[1][0]].split('、')[0] + 'という側面も持ち合わせています。';
+    html += '</p></div>';
+    html += '<div class="reading-block unexplored"><div class="reading-axes">';
+    bottom3.forEach(([k,v]) => { html += '<span class="reading-axis-tag low">' + axisLabels[k] + '</span>'; });
+    html += '</div><p class="reading-text">' + axisDescLow[bottom3[0][0]] + '。';
+    html += 'ここに新しい一歩を踏み出すことで、あなたの体験のかたちは大きく変わるかもしれません。</p></div>';
+    // summaryテキスト削除済み
+    content.innerHTML = html;
+}
+
+
+// ===== 相性キャラ =====
+const compatData = {
+    good: {{ c.compat_js.good }},
+    opposite: {{ c.compat_js.opposite }}
+};
+{
+    const cc = document.getElementById('compatCards');
+    if (nickname) document.getElementById('compatTitle').textContent = nickname + 'さんと体験が近い・遠いタイプ';
+    ['good','opposite'].forEach(type => {
+        const d = compatData[type];
+        const a = document.createElement('a');
+        a.className = 'compat-card';
+        a.href = d.page;
+        a.innerHTML = '<div class="compat-label ' + type + '">' + (type==='good'?'似た体験の持ち主':'正反対の体験の持ち主') + '</div>'
+            + '<img class="compat-img" src="' + d.img + '" alt="' + d.name + '">'
+            + '<div class="compat-name">' + d.name + '</div>'
+            + '<div class="compat-name-en">' + d.nameEn + '</div>'
+            + '<div class="compat-desc">' + d.desc + '</div>';
+        cc.appendChild(a);
+    });
+}
+
+// ===== シェアカード生成（フルカラー背景版） =====
+const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+const taglineEl = document.querySelector('.tagline');
+const charTagline = taglineEl ? taglineEl.textContent.split('\n')[0].trim() : '';
+const axisBadges = Array.from(document.querySelectorAll('.axis-value')).map(el => el.textContent.trim()).slice(0, 4);
+
+function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    return {r,g,b};
+}
+function wrapTextCanvas(ctx, text, maxW) {
+    var lines = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (ctx.measureText(line + ch).width > maxW) { lines.push(line); line = ch; }
+        else line += ch;
+    }
+    if (line) lines.push(line);
+    return lines;
+}
+
+function generateShareCard() {
+    var canvas = document.getElementById('shareCanvas');
+    if (!canvas) return;
+    var W = 640, H = 1060, dpr = 2;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = '320px'; canvas.style.height = '530px';
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    var tc = hexToRgb(themeColor || '#4A5D7C');
+
+    // ===== 背景: ほぼ白 =====
+    ctx.fillStyle = '#fefefe'; ctx.fillRect(0, 0, W, H);
+    // 上下にごく薄いテーマカラーの染み
+    var topG = ctx.createLinearGradient(0, 0, 0, 80);
+    topG.addColorStop(0, 'rgba('+tc.r+','+tc.g+','+tc.b+',0.04)');
+    topG.addColorStop(1, 'rgba('+tc.r+','+tc.g+','+tc.b+',0)');
+    ctx.fillStyle = topG; ctx.fillRect(0, 0, W, 80);
+    var btmG = ctx.createLinearGradient(0, H-60, 0, H);
+    btmG.addColorStop(0, 'rgba(192,140,163,0)');
+    btmG.addColorStop(1, 'rgba(192,140,163,0.04)');
+    ctx.fillStyle = btmG; ctx.fillRect(0, H-60, W, 60);
+
+    // 左右にテーマカラーの細アクセント
+    ctx.fillStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.1)';
+    ctx.fillRect(0, 0, 3, H);
+    ctx.fillRect(W-3, 0, 3, H);
+
+    // ===== ロゴ =====
+    ctx.font = '600 20px "Cormorant Garamond",serif';
+    ctx.fillStyle = '#A8456A';
+    ctx.textAlign = 'center';
+    ctx.fillText('ExC  Experience Capital', W/2, 40);
+    ctx.font = '300 10px "Cormorant Garamond",serif';
+    ctx.fillStyle = '#C08CA3';
+    ctx.fillText('Experience Capital', W/2, 56);
+
+    // 装飾ライン
+    ctx.beginPath(); ctx.moveTo(W*0.2, 68); ctx.lineTo(W*0.8, 68);
+    var lg = ctx.createLinearGradient(W*0.2, 0, W*0.8, 0);
+    lg.addColorStop(0, 'rgba(192,140,163,0)'); lg.addColorStop(0.5, 'rgba(192,140,163,0.25)'); lg.addColorStop(1, 'rgba(192,140,163,0)');
+    ctx.strokeStyle = lg; ctx.lineWidth = 0.8; ctx.stroke();
+
+    // ===== キャラ画像（大きめ 220px） =====
+    var imgS = 220, imgX = (W-imgS)/2, imgY = 78;
+    var charImg = document.querySelector('.character-img');
+    ctx.save();
+    ctx.beginPath(); ctx.arc(imgX+imgS/2, imgY+imgS/2, imgS/2, 0, Math.PI*2); ctx.clip();
+    if (charImg && charImg.complete && charImg.naturalWidth > 0) {
+        ctx.drawImage(charImg, imgX, imgY, imgS, imgS);
+    } else {
+        ctx.fillStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.05)'; ctx.fillRect(imgX, imgY, imgS, imgS);
+        ctx.font = '400 14px "Shippori Mincho",serif'; ctx.fillStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.25)'; ctx.textAlign='center';
+        ctx.fillText('キャラ画像', imgX+imgS/2, imgY+imgS/2+5);
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(imgX+imgS/2, imgY+imgS/2, imgS/2+2, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.12)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    // ===== キャラ名（カラフル・大きめ） =====
+    var nameY = imgY + imgS + 36;
+    ctx.font = '700 36px "Shippori Mincho",serif';
+    ctx.fillStyle = 'rgb('+tc.r+','+tc.g+','+tc.b+')';
+    ctx.textAlign = 'center';
+    ctx.fillText(characterName, W/2, nameY);
+    ctx.font = '400 15px "Cormorant Garamond",serif';
+    ctx.fillStyle = '#A8456A';
+    ctx.fillText(characterNameEn, W/2, nameY + 26);
+
+    // ===== タグライン =====
+    var tagY = nameY + 52;
+    ctx.font = '400 13px "Shippori Mincho",serif'; ctx.fillStyle = '#888';
+    var tagLines = wrapTextCanvas(ctx, charTagline, W - 100);
+    for (var ti = 0; ti < Math.min(tagLines.length, 2); ti++) {
+        ctx.fillText(tagLines[ti], W/2, tagY + ti * 20);
+    }
+
+    // ===== 4軸バッジ（カラフル） =====
+    var axisColors = ['#5A8AAC','#D4761A','#6B8E5A','#9B6BA6'];
+    var badgeY = tagY + Math.min(tagLines.length, 2) * 20 + 14;
+    var badgeH = 28, badgeGap = 8;
+    ctx.font = '600 12px "Shippori Mincho",serif';
+    var bws = axisBadges.map(function(l) { return ctx.measureText(l).width + 28; });
+    var tbw = bws.reduce(function(s,w){return s+w;}, 0) + badgeGap * (axisBadges.length - 1);
+    var bx = (W - tbw) / 2;
+    for (var bi = 0; bi < axisBadges.length; bi++) {
+        var bw = bws[bi];
+        var ac = hexToRgb(axisColors[bi]);
+        ctx.beginPath(); ctx.roundRect(bx, badgeY, bw, badgeH, 14);
+        ctx.fillStyle = 'rgba('+ac.r+','+ac.g+','+ac.b+',0.08)'; ctx.fill();
+        ctx.strokeStyle = 'rgba('+ac.r+','+ac.g+','+ac.b+',0.35)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.font = '600 12px "Shippori Mincho",serif';
+        ctx.fillStyle = axisColors[bi]; ctx.textAlign = 'center';
+        ctx.fillText(axisBadges[bi], bx + bw/2, badgeY + 19);
+        bx += bw + badgeGap;
+    }
+
+    // ===== サブタイトル =====
+    var subY = badgeY + badgeH + 28;
+    ctx.font = '400 11px "Shippori Mincho",serif'; ctx.fillStyle = '#ccc'; ctx.textAlign = 'center';
+    ctx.fillText('体験資本のかたち', W/2, subY);
+
+    // ===== レーダーチャート =====
+    var rcx = W/2, rcy = subY + 120, maxR = 100, n = 12;
+    var rk = ['physical','intellectual','creative','cultural','social','emotional','spiritual','temporal','spatial','serendipity','natural','economic'];
+    var rl = ['身体','知的','創造','文化','社会','感情','精神','時間','空間','偶発','自然','経済'];
+    var rc = ['#E87070','#7AB8E0','#E8B860','#80C890','#B880D0','#E89050','#60B8B0','#D080A0','#7090D0','#C8A060','#70B870','#A0A0C0'];
+
+    for (var lv = 1; lv <= 6; lv++) {
+        var r = (lv/6)*maxR;
+        ctx.beginPath();
+        for (var i = 0; i <= n; i++) { var a = (Math.PI*2*i/n)-Math.PI/2; if(i===0) ctx.moveTo(rcx+r*Math.cos(a),rcy+r*Math.sin(a)); else ctx.lineTo(rcx+r*Math.cos(a),rcy+r*Math.sin(a)); }
+        ctx.closePath(); ctx.strokeStyle = lv===6 ? '#ddd' : '#eee'; ctx.lineWidth = 0.5; ctx.stroke();
+    }
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) { var rv = ((capitalScores[rk[i]]||0)/6)*maxR; var a = (Math.PI*2*i/n)-Math.PI/2; if(i===0) ctx.moveTo(rcx+rv*Math.cos(a),rcy+rv*Math.sin(a)); else ctx.lineTo(rcx+rv*Math.cos(a),rcy+rv*Math.sin(a)); }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.12)'; ctx.fill();
+    ctx.strokeStyle = 'rgba('+tc.r+','+tc.g+','+tc.b+',0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    // カラフルなドット
+    for (var i = 0; i < n; i++) { var rv = ((capitalScores[rk[i]]||0)/6)*maxR; var a = (Math.PI*2*i/n)-Math.PI/2; ctx.beginPath(); ctx.arc(rcx+rv*Math.cos(a),rcy+rv*Math.sin(a),3.5,0,Math.PI*2); ctx.fillStyle=rc[i]; ctx.fill(); }
+    // カラフルなラベル
+    ctx.font = '500 10px "Shippori Mincho",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (var i = 0; i < n; i++) { var a = (Math.PI*2*i/n)-Math.PI/2; ctx.fillStyle = rc[i]; ctx.fillText(rl[i], rcx+(maxR+18)*Math.cos(a), rcy+(maxR+18)*Math.sin(a)); }
+    ctx.textBaseline = 'alphabetic';
+
+    // ===== TOP3 / LOW3（カラフル） =====
+    var entries = Object.entries(capitalScores).sort(function(a,b){return b[1]-a[1];});
+    var t3 = entries.slice(0,3).map(function(e){return radarLabels[e[0]]||e[0];});
+    var b3 = entries.slice(-3).map(function(e){return radarLabels[e[0]]||e[0];});
+    var tlY = rcy + maxR + 36;
+    ctx.font = '600 13px "Shippori Mincho",serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgb('+tc.r+','+tc.g+','+tc.b+')'; ctx.fillText('◉ ' + t3.join(' · '), W/2, tlY);
+    ctx.fillStyle = '#bbb'; ctx.fillText('○ ' + b3.join(' · '), W/2, tlY + 22);
+
+    // ===== 区切り線 =====
+    var line2Y = tlY + 40;
+    ctx.beginPath(); ctx.moveTo(W*0.15, line2Y); ctx.lineTo(W*0.85, line2Y);
+    ctx.strokeStyle = 'rgba(192,140,163,0.15)'; ctx.lineWidth = 0.8; ctx.stroke();
+
+    // ===== アドバイス =====
+    var adviceText = '';
+    document.querySelectorAll('.detail-item h3').forEach(function(h) {
+        if (h.textContent.indexOf('アドバイス') >= 0) {
+            var p = h.nextElementSibling || h.parentElement.querySelector('p');
+            if (p) adviceText = p.textContent;
+        }
+    });
+    if (adviceText) {
+        adviceText = adviceText.substring(0, 180) + (adviceText.length > 180 ? '…' : '');
+        ctx.font = '700 10px "Cinzel",serif'; ctx.fillStyle = '#C08CA3'; ctx.textAlign = 'left';
+        ctx.fillText('ADVICE', 50, line2Y + 24);
+        ctx.font = '400 12px "Shippori Mincho",serif'; ctx.fillStyle = '#777';
+        var advLines = wrapTextCanvas(ctx, adviceText, W - 100);
+        for (var ai = 0; ai < Math.min(advLines.length, 4); ai++) {
+            ctx.fillText(advLines[ai], 50, line2Y + 46 + ai * 20);
+        }
+    }
+
+    // ===== ボトムライン =====
+    var advCount = adviceText ? Math.min(wrapTextCanvas(ctx, adviceText.substring(0,180), W-100).length, 4) : 0;
+    var bLine = line2Y + 46 + advCount * 20 + 16;
+    ctx.beginPath(); ctx.moveTo(W*0.15, bLine); ctx.lineTo(W*0.85, bLine);
+    ctx.strokeStyle = 'rgba(192,140,163,0.15)'; ctx.lineWidth = 0.8; ctx.stroke();
+
+    // ===== フッター =====
+    ctx.font = '300 11px "Cormorant Garamond",serif'; ctx.fillStyle = '#C08CA3'; ctx.textAlign = 'center';
+    ctx.fillText('exc-canvas.com', W/2, bLine + 24);
+}
+
+function downloadCard(){
+    var c = document.getElementById('shareCanvas');
+    if (!c) return;
+    try {
+        c.toBlob(function(blob){
+            if (!blob) throw new Error('no blob');
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'ExC_' + characterName + '.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        }, 'image/png');
+    } catch(e) {
+        try {
+            var dataUrl = c.toDataURL('image/png');
+            var w = window.open('about:blank','_blank');
+            if (w) {
+                w.document.write('<html><head><title>長押しで画像を保存</title></head><body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f5f5f5"><img src="'+dataUrl+'" style="max-width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-radius:12px"></body></html>');
+                w.document.close();
+            }
+        } catch(e2) { alert('画像の保存に失敗しました。スクリーンショットをご利用ください。'); }
+    }
+}
+function shareX(){
+    var t = 'わたしの体験資本のかたちは「'+characterName+'」でした\n\n#エクシー #体験資本';
+    var u = 'https://exc-canvas.com';
+    var url = 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u);
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+window.addEventListener('load', function(){ setTimeout(generateShareCard, 500); });
+
+
+// 体験資本マップ（読み解き前レーダー）
+function drawRadar2() {
+    var canvas = document.getElementById('radarCanvas2');
+    if (!canvas) return;
+    var size = 340, dpr = window.devicePixelRatio || 1;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    canvas.style.width = size + 'px'; canvas.style.height = size + 'px';
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    var cx = size/2, cy = size/2, maxR = 120, n = 12;
+    for (var lv = 1; lv <= 6; lv++) {
+        var r = (lv/6) * maxR;
+        ctx.beginPath();
+        for (var i = 0; i <= n; i++) {
+            var a = (Math.PI*2*i/n) - Math.PI/2;
+            if (i===0) ctx.moveTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+            else ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+        }
+        ctx.closePath(); ctx.strokeStyle = lv===6 ? '#ddd' : '#eee'; ctx.lineWidth = 0.5; ctx.stroke();
+    }
+    ctx.beginPath();
+    radarKeys.forEach(function(key, i) {
+        var r = ((capitalScores[key]||0)/6) * maxR;
+        var a = (Math.PI*2*i/n) - Math.PI/2;
+        if (i===0) ctx.moveTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+        else ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+    });
+    ctx.closePath(); ctx.fillStyle = 'rgba(184,87,122,0.15)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(184,87,122,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    radarKeys.forEach(function(key, i) {
+        var r = ((capitalScores[key]||0)/6) * maxR;
+        var a = (Math.PI*2*i/n) - Math.PI/2;
+        ctx.beginPath(); ctx.arc(cx+r*Math.cos(a), cy+r*Math.sin(a), 3, 0, Math.PI*2);
+        ctx.fillStyle = radarColors[i]; ctx.fill();
+        ctx.font = '500 10px sans-serif'; ctx.fillStyle = '#999';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(radarLabels[key], cx+(maxR+18)*Math.cos(a), cy+(maxR+18)*Math.sin(a));
+    });
+}
+drawRadar2();
+
+// スクロールアニメーション
+const fadeInSections = document.querySelectorAll('.fade-in-section');
+const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+fadeInSections.forEach(section => {
+    observer.observe(section);
+});
+
+// detail-itemもアニメーション対象に
+document.querySelectorAll('.detail-item').forEach(item => {
+    observer.observe(item);
+});
+
+// シェア機能
+// share moved to generateShareCard above
+
+window.addEventListener('load', () => {
+    const firstSection = document.querySelector('.character-visual');
+    const spectrum = document.querySelector('.axes-spectrum');
+    if (spectrum) {
+        setTimeout(() => { spectrum.classList.add('is-visible'); }, 100);
+    }
+    if (firstSection) {
+        setTimeout(() => { firstSection.classList.add('is-visible'); }, 300);
+    }
+    // フォールバック: 2秒後に全セクションを強制表示
+    setTimeout(() => {
+        document.querySelectorAll('.fade-in-section, .detail-item').forEach(el => {
+            el.classList.add('is-visible');
+        });
+    }, 2000);
+});
+</script>
+
+<script>
+function sendRating(v, el) {
+    var sid = new URLSearchParams(location.search).get('sid') || '';
+    document.querySelectorAll('.rating-btn').forEach(function(b){ b.disabled = true; b.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('ratingThanks').textContent = 'ありがとうございました';
+    if (!sid) return; // 診断を経ずに開いた場合は送信しない
+    var anon = ''; try { anon = localStorage.getItem('exc_anon_id') || ''; } catch(e) {}
+    var payload = {kind:'rating', sessionId:sid, anonId:anon, characterName:characterName, rating:v, submittedAt:new Date().toISOString()};
+    fetch('https://script.google.com/macros/s/AKfycbwNOCM1DMMRMMexb-zHfryomi4wCFSgH8f5eISSTuo6ZwJitX-2C9u8mXbMNzguXSzUfA/exec',
+        {method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+}
+</script>
+</body>
+</html>
