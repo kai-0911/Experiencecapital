@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Bell Prophet</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole inactive">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="11.webp" alt="鐘を鳴らす予言者">
         <p class="tagline">「皆を正しい方向へ導かねばならない」という使命感に突き動かされている。<br>人をまとめる才能を持つ一方で、その声はいつの間にか大きくなり、他者の声を塗りつぶしてしまうことがある。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">外向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">秩序</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">関係</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">精神</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>「皆を正しい方向へ導かねばならない」という使命感に突き動かされている。 人をまとめる才能を持つ一方で、その声はいつの間にか大きくなり、他者の声を塗りつぶしてしまうことがある。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>統率力、プレゼン能力、集団のモチベート、共通言語を作る力</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>一方通行な対話、個の無視、押し付けがましさ、対立意見の封殺</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは高い場所から「鐘」を鳴らし、多くの人を動かし、導いてきました。 社会的な大義や正論を掲げることで、人々を一つにまとめてきた人です。 ただ、その声があまりに力強いために、すぐ隣にいる誰かの小さな呟きや、言葉にならない違和感を、無意識のうちにかき消してしまってはいないでしょうか。 あなたは「全体」を見渡す力を持つ一方で、「個」が抱える痛みや迷いを、見落としてしまうことがあるのかもしれません。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>正義意識（正しさを示したい）／集団統率（全体をまとめる）／言語化力（理念を言葉にする）／個別鈍感（細かな感情を見落としやすい）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>あなたの声がきっかけとなり、バラバラだった人々が一つにまとまり、大きな目的を達成した成功体験はありませんか。 混乱した場で言葉を与え、方向を示した瞬間、空気が変わり、人々の目が一斉にあなたへ向いた感覚。 あるいは、自分の正しさや理念を掲げることで多くの支持を集め、「自分こそが導く者だ」と確信した時期。 その経験は、言葉が世界を動かすという強い信頼をあなたに与えました。 しかし同時に、「話すこと」「示すこと」に重心が偏り、静かに耳を澄ませる対話から、少しずつ距離を取らせているかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「徹底的に聞くこと」と「黙ること」。 自分の意見は一切言わず、ただ相槌だけを打ちながら相手の話を最後まで聞くこと。 一対一で、結論を急がない深い対話。 言葉を使わずに気配や空気を感じ取るコミュニケーション。 あるいは、誰とも話さずに過ごすソロキャンプの時間。 あなたはこれまで、「沈黙」を力のない時間だと感じ、 間が空くたびについ言葉を重ねてきたのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>拡声器を置き、 ただの隣人として、相手の目を見る勇気が今のあなたには求められています。 自分の正しさを押し通すのではなく、 相手が大切にしている「その人なりの正しさ」を、いったん受け取ること。 高い場所から叫んでいたときには聞こえなかった、 小さくて、弱くて、でも本物の声に耳を澄ませること。 それができたとき、 あなたの言葉は「人を動かす音」ではなく、 「人の中に残る重さ」を持ち始めます。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>一日中、誰とも喋らないか、 もしくは「聞き役」に徹してください。使っていい言葉は、「なるほど」「そうなんだ」だけ。意見も正解も、今日は持ち込み禁止です。沈黙の中に流れる空気や、相手の表情がわずかに変わる瞬間に意識を向けてみてください。 言葉で埋められない時間の中にこそ、あなたがずっと探してきた答えは、案外あっさり置いてあります。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">言葉で場の空気を変え、バラバラだった人たちを一つにまとめた体験を繰り返してきた。言葉が世界を動かすという確信が、仕事での動き方を作っている。集団に方向を与える力、理念を言葉にする力は、そこから育っている。ただ同じ理由で、声が大きくなるほど、隣にいる人の小さな声を聞き逃すことがある。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>プレゼンやキックオフで真価を発揮する。抽象的なビジョンを魅力的な言葉で語り、人を動かす。</li>
-                    <li>言葉が先行しすぎる。ビジョンを語ることへのエネルギーが高い分、実行プランとの乖離が生まれやすい。</li>
-                    <li>沈黙を埋めようとする。間が空くたびに言葉を重ねる。静かに聞く場面で、つい話し始める。</li>
-                    <li>全体を見渡す視点が強い。個々の感情や細かな状況への注意が薄くなりやすい。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>黙って聞くこと、沈黙をそのままにしておくことを積むと、人を動かす言葉が人の中に残る言葉になる。</li>
-                    <li>一人と深く向き合う対話を増やすと、集団に向けて話す力に厚みが加わる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>プレゼンやキックオフで真価を発揮する。抽象的なビジョンを魅力的な言葉で語り、人を動かす。</li>
+                    <li>言葉が先行しすぎる。ビジョンを語ることへのエネルギーが高い分、実行プランとの乖離が生まれやすい。</li>
+                    <li>沈黙を埋めようとする。間が空くたびに言葉を重ねる。静かに聞く場面で、つい話し始める。</li>
+                    <li>全体を見渡す視点が強い。個々の感情や細かな状況への注意が薄くなりやすい。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>黙って聞くこと、沈黙をそのままにしておくことを積むと、人を動かす言葉が人の中に残る言葉になる。</li>
+                    <li>一人と深く向き合う対話を増やすと、集団に向けて話す力に厚みが加わる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>実行プランとの乖離を早めに確認する。言葉が先走っていないか、現場の状況と照らし合わせる役割が必要。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole inactive">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>統率力、プレゼン能力、集団のモチベート、共通言語を作る力</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>一方通行な対話、個の無視、押し付けがましさ、対立意見の封殺</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは高い場所から「鐘」を鳴らし、多くの人を動かし、導いてきました。 社会的な大義や正論を掲げることで、人々を一つにまとめてきた人です。 ただ、その声があまりに力強いために、すぐ隣にいる誰かの小さな呟きや、言葉にならない違和感を、無意識のうちにかき消してしまってはいないでしょうか。 あなたは「全体」を見渡す力を持つ一方で、「個」が抱える痛みや迷いを、見落としてしまうことがあるのかもしれません。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>正義意識（正しさを示したい）／集団統率（全体をまとめる）／言語化力（理念を言葉にする）／個別鈍感（細かな感情を見落としやすい）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>拡声器を置き、 ただの隣人として、相手の目を見る勇気が今のあなたには求められています。 自分の正しさを押し通すのではなく、 相手が大切にしている「その人なりの正しさ」を、いったん受け取ること。 高い場所から叫んでいたときには聞こえなかった、 小さくて、弱くて、でも本物の声に耳を澄ませること。 それができたとき、 あなたの言葉は「人を動かす音」ではなく、 「人の中に残る重さ」を持ち始めます。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

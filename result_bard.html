@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Bard of Tears</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole active">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="13.webp" alt="涙の吟遊詩人">
         <p class="tagline">感情の揺らぎこそが人生。平凡な現実よりも、ドラマチックな物語（たとえそれが悲劇でも）を好む。<br>繊細すぎて、現実の荒々しさに耐えられない。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">内向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">自由</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">関係</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">精神</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>感情の揺らぎこそが人生。平凡な現実よりも、ドラマチックな物語（たとえそれが悲劇でも）を好む。繊細すぎて、現実の荒々しさに耐えられない。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>表現力、共感力、美的センス、豊かな感受性</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>物語への没入が深すぎることがある、感情の振れ幅が大きい、現実的な判断より心の声を優先しがち、地に足をつける場面で苦労することも</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは人生の辛い出来事を「美しい物語」に変換することで、ここまで生き抜いてきました。 理不尽な出来事や喪失、報われなさを、そのままの形で抱えるのではなく、意味や象徴を与えることで、自分の中に収めてきた人です。その感性は豊かで、他者の痛みにも深く共鳴する力を持っています。 しかし、その物語がいつの間にか、現実と向き合うための橋ではなく、傷つかないための避難所になってはいないでしょうか。物語の中では理解され、救われているはずなのに、現実では同じ問題が何度も繰り返される。 物語はあなたを救ってきましたが、同時に、現実的な対処や行動から距離を取らせる牢獄にもなり得ます。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>感情感受性（心が揺れやすい）／意味付け癖（出来事を物語化）／内面没入（感情に深く入る）／現実後回し（行動が遅れがち）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>映画や音楽、芸術に触れ、魂が震えるほど救われた経験はありませんか。 言葉にできない感情を物語が代弁してくれた瞬間、世界に意味が戻ってきたように感じたはずです。 あるいは、大きな失敗や失恋を「これは成長のための必要な悲劇だ」と物語化することで、痛みを抱えたまま生き延びてきた経験。 その想像力はあなたを守ってきましたが、同時に、現実的な対処や具体的な一歩から遠ざけてきた可能性もあります。 物語は避難所になりますが、長く留まれば出口を見失うこともあります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「論理と実務の世界に飛び込んでみること」 数字やデータと向き合う作業、感情を横に置いて淡々と手を動かす経験、身体を使って汗をかくこと。あなたの豊かな感性に「現実を動かす力」が加わったとき、表現の奥行きは何倍にも広がります。情緒のない世界にも、あなたにしか見つけられない美しさがきっとあります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>感情の波を否定するのではなく、その波を乗りこなす知恵を身につけることが、次のステージへの鍵です。物語はあなたを何度も救ってきました。その力を「現実を前に進めるエンジン」として活かすとき、あなたの表現は空想の中だけでなく、目の前の世界を実際に変え始めます。美しい言葉を紡ぐ力と、地に足のついた行動力。この両方を持てたとき、あなたは本当の意味で唯一無二の存在になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>部屋の掃除をするか、筋トレをしてみてください。目の前のゴミを拾い、身体を動かして汗をかく。イメージや感情ではなく、物理的な「重さ」や「抵抗」を感じる作業に没頭してください。現実の手触りを取り戻すことで、あなたの紡ぐ物語はより力強く、生きたものへと変わるはずです。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">誰かの話を聞いて、その人が言葉にできなかったことを代わりに言語化できた経験がある。失敗や喪失のたびに、そこに意味を見出して前に進んできた。相手が何を求めているかを察する力、言葉になっていないものを言葉にする力は、そういう体験の積み重ねからきている。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>会議が終わったあと、一人で反芻しがち。その場では言えなかったことを、帰り道や翌朝になって整理してから持ち出す。</li>
-                    <li>誰かが本音を漏らした瞬間、議題よりもその一言が気になる。場の流れより、その人の言葉の方に引き寄せられる。</li>
-                    <li>締め切りに余裕があると動けない。誰かが待っている、誰かのためになると感じた瞬間に、急にエンジンがかかる。</li>
-                    <li>フィードバックを受けたとき、内容より言い方を先に受け取る。「何を言われたか」より「どう言われたか」が頭に残る。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>数字やデータと向き合う経験を積むと、感性で読んでいたものを根拠として人に渡せるようになる。</li>
-                    <li>感情を横に置いて淡々と進める経験も効く。感情が動かない日でも一定のアウトプットを出せるようになると、周囲からの信頼が変わる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>会議が終わったあと、一人で反芻しがち。その場では言えなかったことを、帰り道や翌朝になって整理してから持ち出す。</li>
+                    <li>誰かが本音を漏らした瞬間、議題よりもその一言が気になる。場の流れより、その人の言葉の方に引き寄せられる。</li>
+                    <li>締め切りに余裕があると動けない。誰かが待っている、誰かのためになると感じた瞬間に、急にエンジンがかかる。</li>
+                    <li>フィードバックを受けたとき、内容より言い方を先に受け取る。「何を言われたか」より「どう言われたか」が頭に残る。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>数字やデータと向き合う経験を積むと、感性で読んでいたものを根拠として人に渡せるようになる。</li>
+                    <li>感情を横に置いて淡々と進める経験も効く。感情が動かない日でも一定のアウトプットを出せるようになると、周囲からの信頼が変わる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -964,13 +909,62 @@
                     <li>この人が「なんか違う気がして」と言い出したとき、漠然としていても流さない。言葉にならない違和感の中に、チーム全体が見落としていた問題が入っていることがある。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole active">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>表現力、共感力、美的センス、豊かな感受性</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>物語への没入が深すぎることがある、感情の振れ幅が大きい、現実的な判断より心の声を優先しがち、地に足をつける場面で苦労することも</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは人生の辛い出来事を「美しい物語」に変換することで、ここまで生き抜いてきました。 理不尽な出来事や喪失、報われなさを、そのままの形で抱えるのではなく、意味や象徴を与えることで、自分の中に収めてきた人です。その感性は豊かで、他者の痛みにも深く共鳴する力を持っています。 しかし、その物語がいつの間にか、現実と向き合うための橋ではなく、傷つかないための避難所になってはいないでしょうか。物語の中では理解され、救われているはずなのに、現実では同じ問題が何度も繰り返される。 物語はあなたを救ってきましたが、同時に、現実的な対処や行動から距離を取らせる牢獄にもなり得ます。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>感情感受性（心が揺れやすい）／意味付け癖（出来事を物語化）／内面没入（感情に深く入る）／現実後回し（行動が遅れがち）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>感情の波を否定するのではなく、その波を乗りこなす知恵を身につけることが、次のステージへの鍵です。物語はあなたを何度も救ってきました。その力を「現実を前に進めるエンジン」として活かすとき、あなたの表現は空想の中だけでなく、目の前の世界を実際に変え始めます。美しい言葉を紡ぐ力と、地に足のついた行動力。この両方を持てたとき、あなたは本当の意味で唯一無二の存在になります。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

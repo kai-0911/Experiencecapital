@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Blind Hero</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole inactive">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="3.webp" alt="盲目の英雄">
         <p class="tagline">明確な「あるべき姿」を掲げ、他者をそこへ導くことに使命を感じる。<br>自分の正しさを疑わず、目的のためなら多少の犠牲は厭わない。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">外向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">秩序</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">独立</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">精神</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>明確な「あるべき姿」を掲げ、他者をそこへ導くことに使命を感じる。自分の正しさを疑わず、目的のためなら多少の犠牲は厭わない。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>カリスマ性、ビジョンの提示力、人を動かす言葉、決断力、不屈の精神</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>独善的、異論の排除、細部への無関心、足元の小さな犠牲に対する鈍感さ</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは常に「先頭」に立ち、誰も成し遂げられなかった場所へ旗を立てることに人生を捧げてきました。自ら理想を掲げ、その方向性を明確に示すことで、多くの人があなたの背中を追いかけ、熱狂的な賞賛と期待を向けてきたはずです。その高揚感と使命感は、あなたを前へ前へと突き動かしてきました。しかし、遠くにある輝かしい理想ばかりを見つめ続けるあまり、歩みの足元で踏みつけてしまった小さな花や、途中で立ち止まり、ついて来れなくなった人々の不安や涙に、気づく余裕を失っているのかもしれません。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>使命感（正しい方向へ導こうとする）／主導性（自分が決めて動かす）／目的優先（過程の摩擦を軽視しがち）／対立耐性（反発されても進む）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>自ら掲げた壮大なビジョンによって、多くの人の心が一つになり、不可能と思われた目標を達成したときの高揚感はありませんか。言葉一つで空気が変わり、人々の目に火が灯るあの瞬間。ある出来事をきっかけに、強烈な社会的使命感に目覚め、「自分はこの役割のために選ばれたのだ」と、運命のような確信を抱いた経験があるかもしれません。その確信が、あなたを「止まることを許されない役割」へと静かに押し出しているのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「敗北の受容と、持たざる者への共感」 自分の掲げた正義が間違っていたと認めるような挫折、あるいはリーダーという立場を降り、ただの一人の人間として弱音を吐くこと。 誰かに助けを求め、無力な自分を丸ごと受け入れてもらう経験を、あなたは「弱さ」として遠ざけてきたのではないでしょうか。しかし、敗北を知らない強さは、ときに残酷な武器へと変わります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>絶対的な正解を提示し続ける立場から一度降り、異なる価値観を持つ他者と対等な地平で向き合うことが、今のあなたには求められています。あなたの光に照らされなかった場所にも、別の正義や切実な事情が存在していることを認めること。カリスマという重い鎧を脱ぎ捨て、完璧な導き手ではなく、迷い、傷つきやすい一人の人間として手を差し出すこと。そこから始まる関係性こそが、あなたの本当の旅の入口になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>あえて自分が主役ではない場所へ行き、最も立場の弱い人の雑用を手伝ったり、誰かの聞き役に徹したりしてみてください。 自分の意見や正論を一度封印し、最も声の小さい人の囁きに、全身で耳を傾けるのです。まばゆい光の中に答えはありません。あなたがこれまで見落としてきた「影」の中にこそ、今のあなたが必要としている真実が眠っています。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">言葉一つで空気が変わった体験、不可能と言われた目標を達成した体験を繰り返してきた。誰も動かない場面で最初に旗を立てる力、人を一つの方向に向かわせる言葉は、その確信の積み重ねからきている。ただ同じ理由で、自分の正しさへの確信が強くなるほど、異論が耳に入りにくくなる。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>逆境であるほど燃え上がる。順調なときより、困難な場面の方が力が出る。</li>
-                    <li>反対意見をノイズとして処理する。異論が出たとき、検討するより先に跳ね返そうとする。</li>
-                    <li>先頭に立ちたがる。誰かの後ろを走ることへの違和感が強く、自分がリードしていない状況が落ち着かない。</li>
-                    <li>目的を優先しすぎる。ゴールに向かう過程で誰かが傷ついていても、気づくのが遅れる。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>弱さをさらけ出すこと、誰かに助けを求めることを積むと、人を動かす言葉に人の痛みへの共鳴が加わる。</li>
-                    <li>反論の中に自分が見えていなかった視点が入っていることを体験として知ると、判断の精度が上がる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>逆境であるほど燃え上がる。順調なときより、困難な場面の方が力が出る。</li>
+                    <li>反対意見をノイズとして処理する。異論が出たとき、検討するより先に跳ね返そうとする。</li>
+                    <li>先頭に立ちたがる。誰かの後ろを走ることへの違和感が強く、自分がリードしていない状況が落ち着かない。</li>
+                    <li>目的を優先しすぎる。ゴールに向かう過程で誰かが傷ついていても、気づくのが遅れる。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>弱さをさらけ出すこと、誰かに助けを求めることを積むと、人を動かす言葉に人の痛みへの共鳴が加わる。</li>
+                    <li>反論の中に自分が見えていなかった視点が入っていることを体験として知ると、判断の精度が上がる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>足元で起きていることを定期的に共有する。本人が気づいていない現場の問題を、事実として渡す役割を誰かが担う。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole inactive">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>カリスマ性、ビジョンの提示力、人を動かす言葉、決断力、不屈の精神</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>独善的、異論の排除、細部への無関心、足元の小さな犠牲に対する鈍感さ</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは常に「先頭」に立ち、誰も成し遂げられなかった場所へ旗を立てることに人生を捧げてきました。自ら理想を掲げ、その方向性を明確に示すことで、多くの人があなたの背中を追いかけ、熱狂的な賞賛と期待を向けてきたはずです。その高揚感と使命感は、あなたを前へ前へと突き動かしてきました。しかし、遠くにある輝かしい理想ばかりを見つめ続けるあまり、歩みの足元で踏みつけてしまった小さな花や、途中で立ち止まり、ついて来れなくなった人々の不安や涙に、気づく余裕を失っているのかもしれません。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>使命感（正しい方向へ導こうとする）／主導性（自分が決めて動かす）／目的優先（過程の摩擦を軽視しがち）／対立耐性（反発されても進む）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>絶対的な正解を提示し続ける立場から一度降り、異なる価値観を持つ他者と対等な地平で向き合うことが、今のあなたには求められています。あなたの光に照らされなかった場所にも、別の正義や切実な事情が存在していることを認めること。カリスマという重い鎧を脱ぎ捨て、完璧な導き手ではなく、迷い、傷つきやすい一人の人間として手を差し出すこと。そこから始まる関係性こそが、あなたの本当の旅の入口になります。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

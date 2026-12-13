@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Giving Merchant</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole inactive">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="12.webp" alt="施しの商人">
         <p class="tagline">人に必要とされることで価値を感じるが、Noと言えず、過剰なサービスをしてしまう。<br>人間関係の摩擦を恐れ、自分が損をすることで丸く収めようとする。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">外向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">秩序</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">関係</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">物質</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>人に必要とされることで価値を感じるが、Noと言えず、過剰なサービスをしてしまう。人間関係の摩擦を恐れ、自分が損をすることで丸く収めようとする。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>サービス精神、調整力、愛想の良さ、実務能力、誰とでも仲良くなれる</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>八方美人、断れない弱さ、利用されやすさ、疲労の蓄積</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは他者に「与える」で、自分の居場所と価値を築いてきました。 自分の荷車に積まれた知識、時間、労力、気遣いを惜しみなく差し出すことで、人から必要とされ、感謝され、人間関係を円滑に保ってきた人です。与えることはあなたにとって、愛されるための最も確実な方法だったのかもしれません。 しかし、気づけばあなたの荷車は空っぽになり、それでもなお「あなたならできるでしょう」と、さらに重い荷物を背負わされてはいないでしょうか。断ることは冷たさだと思い込み、限界を超えても差し出し続けてきた結果、疲弊だけが静かに蓄積している可能性があります。 その親切は間違いなく尊いものですが、行き過ぎた奉仕は、あなた自身の生命力や欲望を少しずつ削り取ってしまうこともあります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>対人調整（相手に合わせる）／承認依存（必要とされたい）／過剰対応（頼まれると断れない）／疲労蓄積（後から消耗）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>相手の要望に応えることで感謝され、対立を避け、場を円滑に保てた成功体験はありませんか。 「ありがとう」という言葉が、あなたの存在を確かに支えてきたはずです。 一方で、一度だけ断ったことで関係が急速に冷え込み、強い罪悪感や恐怖を植え付けられた記憶はありませんか。 その体験は、「役に立たなければ捨てられる」という思い込みを生み、あなたを過剰な奉仕へと駆り立ててきたのかもしれません。 優しさが選択ではなく義務になったとき、あなた自身の余白は削られていきます。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「明確な拒絶と、自己の権利の主張」 はっきりと「NO」と言うことや、あなたを尊重しない相手との縁を切ること。相手の機嫌を損ねてでも自分の権利を主張し、一人で静かに休む時間を確保すること。あなたは「嫌われること」を恐れるあまり、自分自身を安売りする体験を重ねてきたのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>自分を安売りせず、正当な敬意を払わない相手には商品を売らない強さを持つことが求められています。 「役に立つ自分」でい続けることで関係を保ってきたあなたにとって、それは怖い選択かもしれません。 しかし、あなた自身が枯渇したままでは、本当の意味で誰かを救うことはできません。 自分を消耗品ではなく、「守るべき大切な資産」として扱い直すこと。 その境界線を引く勇気こそが、あなたの人生の大きな課題です。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>スマホの電源を切って、誰の誘いも断ってください。今日は「閉店ガラガラ」です。世界中の誰が困っていても、今日だけはあなたには関係ありません。他者へのサービスを完全に停止し、自分自身の心と体だけに最高のサービスを提供してください。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">与えることで感謝され、場が円滑になった体験を繰り返してきた。一度断ったとき関係が冷え込んだ経験から、応えることの方が安全だと学んできた。誰が何を必要としているかを察する力、摩擦が起きる前に調整する力は、そこから育っている。ただ同じ理由で、断れないまま仕事を抱え込み、気づくと自分だけが消耗している。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>他部署への協力や細やかな根回しを惜しまない。いざというときに無理を聞いてもらえるネットワークを、日常の中で作っている。</li>
-                    <li>全員に良い顔をしようとする。板挟みになっても、どちらかを切ることへの抵抗が強い。</li>
-                    <li>決断を先送りにする。調整を優先するあまり、最終的な判断を誰かに委ねたくなる。</li>
-                    <li>頼まれると断れない。「ここまではできる」の線引きが、気づくと消えている。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>はっきり断ること、自分の権利を主張することを積むと、与えることが義務ではなく選択になったとき、同じ親切が全然違う力を持つ。</li>
-                    <li>最終判断を自分で持つ経験を重ねると、判断力と自己信頼が育つ。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>他部署への協力や細やかな根回しを惜しまない。いざというときに無理を聞いてもらえるネットワークを、日常の中で作っている。</li>
+                    <li>全員に良い顔をしようとする。板挟みになっても、どちらかを切ることへの抵抗が強い。</li>
+                    <li>決断を先送りにする。調整を優先するあまり、最終的な判断を誰かに委ねたくなる。</li>
+                    <li>頼まれると断れない。「ここまではできる」の線引きが、気づくと消えている。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>はっきり断ること、自分の権利を主張することを積むと、与えることが義務ではなく選択になったとき、同じ親切が全然違う力を持つ。</li>
+                    <li>最終判断を自分で持つ経験を重ねると、判断力と自己信頼が育つ。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>調整に苦しんでいるとき、「最終判断はこっちで持つから」と悪役を引き受ける。そうすると、調整役として最大の力を発揮できる。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole inactive">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>サービス精神、調整力、愛想の良さ、実務能力、誰とでも仲良くなれる</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>八方美人、断れない弱さ、利用されやすさ、疲労の蓄積</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは他者に「与える」で、自分の居場所と価値を築いてきました。 自分の荷車に積まれた知識、時間、労力、気遣いを惜しみなく差し出すことで、人から必要とされ、感謝され、人間関係を円滑に保ってきた人です。与えることはあなたにとって、愛されるための最も確実な方法だったのかもしれません。 しかし、気づけばあなたの荷車は空っぽになり、それでもなお「あなたならできるでしょう」と、さらに重い荷物を背負わされてはいないでしょうか。断ることは冷たさだと思い込み、限界を超えても差し出し続けてきた結果、疲弊だけが静かに蓄積している可能性があります。 その親切は間違いなく尊いものですが、行き過ぎた奉仕は、あなた自身の生命力や欲望を少しずつ削り取ってしまうこともあります。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>対人調整（相手に合わせる）／承認依存（必要とされたい）／過剰対応（頼まれると断れない）／疲労蓄積（後から消耗）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>自分を安売りせず、正当な敬意を払わない相手には商品を売らない強さを持つことが求められています。 「役に立つ自分」でい続けることで関係を保ってきたあなたにとって、それは怖い選択かもしれません。 しかし、あなた自身が枯渇したままでは、本当の意味で誰かを救うことはできません。 自分を消耗品ではなく、「守るべき大切な資産」として扱い直すこと。 その境界線を引く勇気こそが、あなたの人生の大きな課題です。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

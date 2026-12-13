@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Heretic Alchemist</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole active">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="5.webp" alt="異端の錬金術師">
         <p class="tagline">既成概念の破壊こそが生きがい。<br>誰も見たことのない景色を見るためなら、社会的なタブーや安定を平気で犠牲にする。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">内向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">自由</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">独立</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">精神</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>既成概念の破壊こそが生きがい。誰も見たことのない景色を見るためなら、社会的なタブーや安定を平気で犠牲にする。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>独創性、破壊的イノベーション、精神的自由、本質を見抜く目、没入力</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>周囲と足並みを揃えるのが苦手、独自の世界に入り込みすぎることがある、日常のルーティンに退屈を感じやすい、理解者が少なくなりがち</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは人生において、常に未知なる「実験」を繰り返してきました。皆が通る安全な舗装路をあえて外れ、怪しい裏道や未踏の地へ進むことに、何にも代えがたい興奮を覚えるタイプです。その選択によって、誰にも真似できない独自の視座や発想を手に入れてきましたが、同時に「普通の感覚」や「共通の前提」からも遠ざかっていったのではないでしょうか。気づけば、理解者は少数で、孤高という言葉が似合う場所に立ちながらも、ふとした瞬間に強い孤立感を覚えることがあるかもしれません</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>探究癖（仕組みや前提を疑う）／更新欲求（同じ状態を続けられない）／独自解釈（人と違う答えを出す）／集団距離（同調を避けがち）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>社会的なレールから外れたとき、不安よりも先に「これで自由だ」という強烈な解放感を覚えた瞬間はありませんか。皆が進む方向から一歩外れただけで、世界の音が急に静かになり、呼吸がしやすくなった感覚。それまで背負っていた「こうあるべき」という重さが、ふっと消えたように感じたことがあるかもしれません。あるいは、周囲から「理解不能だ」「意味がわからない」と切り捨てられた奇妙なアイデアを、あきらめずに形にした経験。少数ではあっても、そこに強く共鳴する人々が現れ、熱狂的な支持が生まれたとき、あなたは確信したはずです。正解を守るより、壊した先にこそ光がある、と。その記憶が、あなたをさらに既存の正解を疑う場所へと向かわせ、戻れない自由へと導いていったのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「平凡な日常の中にある豊かさに触れること」 退屈に見えるルーティンの中にも発見はあります。自分の考えを丁寧に「翻訳」して他者に伝える作業、異なる価値観を持つ相手と粘り強く対話すること。あなたの革新的なアイデアが多くの人に届くためには、この「地上との接点」が力になります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>あなたの独創性は、それ自体がすでに大きな価値です。次のステージは、その革新を「自分だけのもの」から「みんなが使えるもの」へ広げていくことです。既存の枠を壊す力と、新しい形を一緒に創る力——この両方を持てたとき、あなたは単なる異端児ではなく、時代を動かす本物の錬金術師になります。破壊の先にある創造の時間こそ、あなたの真価が発揮される場所です。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>毎朝決まった時間に起き、ラジオ体操を全力でやってみてください。あなたが最も軽蔑しているかもしれない「規則正しい、普通の生活」を、あえて丁寧にこなしてみるのです。身体を一定のリズムに置くことで、あなたの奔放すぎる思考に確かな「土台」が生まれます。規律という器があってこそ、あなたの狂気は初めて、世界を変える「天才」として正しく機能し始めるでしょう。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">「なぜそうなっているのか」を誰も疑わない場面で、一人だけ疑ってきた。正解とされているものを壊したとき、不安より先に解放感が来た。誰も気づいていない前提の矛盾を見つける力、ゼロから別の答えを作る力は、そこから育っている。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>会議で「そもそもこの前提、正しいですか？」と聞く。議題を進める前に、議題そのものを疑う。周囲には唐突に見えるが、本人の中では最初から気になっていた。</li>
-                    <li>一人で考え始めると止まらない。誰にも相談せず、頭の中で完結させてから持ち出す。そのタイミングで周囲がすでに別の方向へ進んでいることがある。</li>
-                    <li>興味が持てない仕事は、能力があっても手が止まる。なぜやるかが腑に落ちていないと、同じ作業が何倍もしんどくなる。</li>
-                    <li>説明を端折る。自分の中では筋が通っているので、途中のプロセスを飛ばして結論を出す。相手が追いつけていないことに気づきにくい。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>異なる価値観を持つ人と粘り強く対話する経験を積むと、独創的なアイデアが自分だけのものではなく、人を動かすものになる。</li>
-                    <li>実行プロセスに一度だけ最後まで付き合うと、アイデアが現実になるまでの摩擦を知ることで、次のアイデアの精度が上がる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>会議で「そもそもこの前提、正しいですか？」と聞く。議題を進める前に、議題そのものを疑う。周囲には唐突に見えるが、本人の中では最初から気になっていた。</li>
+                    <li>一人で考え始めると止まらない。誰にも相談せず、頭の中で完結させてから持ち出す。そのタイミングで周囲がすでに別の方向へ進んでいることがある。</li>
+                    <li>興味が持てない仕事は、能力があっても手が止まる。なぜやるかが腑に落ちていないと、同じ作業が何倍もしんどくなる。</li>
+                    <li>説明を端折る。自分の中では筋が通っているので、途中のプロセスを飛ばして結論を出す。相手が追いつけていないことに気づきにくい。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>異なる価値観を持つ人と粘り強く対話する経験を積むと、独創的なアイデアが自分だけのものではなく、人を動かすものになる。</li>
+                    <li>実行プロセスに一度だけ最後まで付き合うと、アイデアが現実になるまでの摩擦を知ることで、次のアイデアの精度が上がる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -964,13 +909,62 @@
                     <li>説明を求める。「なぜそう思ったか、プロセスを教えて」と引き出す側が意識する。そうしないと、アイデアが共有されないまま消える。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole active">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>独創性、破壊的イノベーション、精神的自由、本質を見抜く目、没入力</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>周囲と足並みを揃えるのが苦手、独自の世界に入り込みすぎることがある、日常のルーティンに退屈を感じやすい、理解者が少なくなりがち</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは人生において、常に未知なる「実験」を繰り返してきました。皆が通る安全な舗装路をあえて外れ、怪しい裏道や未踏の地へ進むことに、何にも代えがたい興奮を覚えるタイプです。その選択によって、誰にも真似できない独自の視座や発想を手に入れてきましたが、同時に「普通の感覚」や「共通の前提」からも遠ざかっていったのではないでしょうか。気づけば、理解者は少数で、孤高という言葉が似合う場所に立ちながらも、ふとした瞬間に強い孤立感を覚えることがあるかもしれません</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>探究癖（仕組みや前提を疑う）／更新欲求（同じ状態を続けられない）／独自解釈（人と違う答えを出す）／集団距離（同調を避けがち）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>あなたの独創性は、それ自体がすでに大きな価値です。次のステージは、その革新を「自分だけのもの」から「みんなが使えるもの」へ広げていくことです。既存の枠を壊す力と、新しい形を一緒に創る力——この両方を持てたとき、あなたは単なる異端児ではなく、時代を動かす本物の錬金術師になります。破壊の先にある創造の時間こそ、あなたの真価が発揮される場所です。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

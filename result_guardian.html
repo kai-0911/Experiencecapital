@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Sworn Guardian</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole active">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="9.webp" alt="誓いの守護者">
         <p class="tagline">「誰かの役に立つこと」が唯一の存在意義。<br>自分の欲求を主張することに罪悪感があり、他者に奉仕することで自分の居場所を確保しようとする。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">内向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">秩序</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">関係</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">精神</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>「誰かの役に立つこと」が唯一の存在意義。自分の欲求を主張することに罪悪感があり、他者に奉仕することで自分の居場所を確保しようとする。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>忍耐力、誠実さ、無私の献身、サポート能力</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>自分のことを後回しにしがち、頼まれると断れない、気づかぬうちにエネルギーを消耗している、「自分が何をしたいか」が見えにくくなることがある</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは人生の多くの時間を「我慢」に費やしてきました。 自分の声を飲み込み、誰かの盾となることで周囲から感謝され、必要とされてきた人です。その献身は間違いなく美徳でした。 けれど、守るべき相手がいなくなったとき、ふと「自分にはやりたいことも、行きたい場所もない」と感じたことはありませんか。 誰かのために生きることで成り立ってきた人生は、同時に自分自身を後回しにしてきた歴史でもあるのかもしれません。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>献身傾向（他人のために動く）／我慢強さ（不満を表に出さない）／役割固定（期待された立場を守る）／自己後回し（自分の欲求を抑える）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>自分の犠牲によって誰かが救われたときの、深い安堵感を覚えたことはありませんか。 「あなたがいてくれて助かった」という言葉に、自分の存在価値がはっきりと形を持ったように感じた瞬間。 その体験は、あなたにとって何よりも確かな報酬だったはずです。 しかし同時に、「役に立ち続けなければ、ここにいてはいけない」という無言の契約を、自分自身と結んでしまった可能性もあります。 誰かを支えることでしか自分を肯定できなくなったとき、あなたの人生は少しずつ、他者の都合に預けられていったのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「自分だけのための時間と、健全なわがまま」 誰のためでもなく自分だけのために贅沢をすること、頼まれごとをきっぱり断ること、誰かに甘えて守ってもらうこと。あなたが自分を大切にすることは、わがままではありません。自分を満たせる人は、もっと深く他者を支えられるようになります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>あなたの献身と誠実さは、周囲にとってかけがえのない存在です。次のステージは、「守る人」であると同時に「自分自身も大切にする人」になることです。鎧を脱いで「私はこれがしたい」と口にしてみること。その小さなわがままは、あなたの人生を動かす本当の原動力になります。他者のために生きてきたあなただからこそ、自分のために生きる時間が、驚くほど豊かなものになるはずです。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>一人で高級レストランへ行き、一番高いメニューを頼んでみてください。誰かのためではなく、自分の舌と心を満たすためだけに時間と金を使ってください。誰ともシェアせず、自分一人でその幸福を味わい尽くすこと。自分自身を世界で一番大切な「VIP」として扱う練習を、今日から始めてください。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">誰かのために動いたとき、「あなたがいてくれて助かった」という言葉が自分の存在を確かにしてきた。犠牲を払うことで場を守ってきた体験が、仕事での動き方を作っている。最後まで役割を背負う力、誰かが困っているときに気づく力は、そこから育っている。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>困っている人がいれば、自分の仕事を置いてでも助けに行く。</li>
-                    <li>頼まれると断れない。「大丈夫です」と答えながら、限界を超えて抱え込む。</li>
-                    <li>自分の意見を後回しにする。場の空気を読んで、言いたいことを飲み込む癖がある。</li>
-                    <li>感謝の言葉を燃料にして動く。「ありがとう」の一言が、次の行動のエンジンになる。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>自分だけのために時間を使うこと、頼まれごとをきっぱり断ることを積むと、与えることが義務ではなく選択になる。</li>
-                    <li>自分が主役の仕事を一つ持つことで、誰かのためだけを動機にしていたときには出なかった力が出てくる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>困っている人がいれば、自分の仕事を置いてでも助けに行く。</li>
+                    <li>頼まれると断れない。「大丈夫です」と答えながら、限界を超えて抱え込む。</li>
+                    <li>自分の意見を後回しにする。場の空気を読んで、言いたいことを飲み込む癖がある。</li>
+                    <li>感謝の言葉を燃料にして動く。「ありがとう」の一言が、次の行動のエンジンになる。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>自分だけのために時間を使うこと、頼まれごとをきっぱり断ることを積むと、与えることが義務ではなく選択になる。</li>
+                    <li>自分が主役の仕事を一つ持つことで、誰かのためだけを動機にしていたときには出なかった力が出てくる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>自分の意見を聞く機会を意図的に作る。「あなたはどうしたい？」と直接聞く場を作らないと、本音が出てこないまま終わる。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole active">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>忍耐力、誠実さ、無私の献身、サポート能力</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>自分のことを後回しにしがち、頼まれると断れない、気づかぬうちにエネルギーを消耗している、「自分が何をしたいか」が見えにくくなることがある</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは人生の多くの時間を「我慢」に費やしてきました。 自分の声を飲み込み、誰かの盾となることで周囲から感謝され、必要とされてきた人です。その献身は間違いなく美徳でした。 けれど、守るべき相手がいなくなったとき、ふと「自分にはやりたいことも、行きたい場所もない」と感じたことはありませんか。 誰かのために生きることで成り立ってきた人生は、同時に自分自身を後回しにしてきた歴史でもあるのかもしれません。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>献身傾向（他人のために動く）／我慢強さ（不満を表に出さない）／役割固定（期待された立場を守る）／自己後回し（自分の欲求を抑える）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>あなたの献身と誠実さは、周囲にとってかけがえのない存在です。次のステージは、「守る人」であると同時に「自分自身も大切にする人」になることです。鎧を脱いで「私はこれがしたい」と口にしてみること。その小さなわがままは、あなたの人生を動かす本当の原動力になります。他者のために生きてきたあなただからこそ、自分のために生きる時間が、驚くほど豊かなものになるはずです。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

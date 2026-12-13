@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Gluttonous King</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole inactive">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="8.webp" alt="暴食の王">
         <p class="tagline">「今」の快楽が全て。我慢や節制は人生の浪費であり、<br>欲しいものは力ずくでも手に入れ、味わい尽くさないと気が済まない。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">外向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">自由</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">独立</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">物質</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>「今」の快楽が全て。我慢や節制は人生の浪費であり、欲しいものは力ずくでも手に入れ、味わい尽くさないと気が済まない。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>決断の速さ、バイタリティ、欲望への素直さ、惹きつける野性味</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>ブレーキより先にアクセルを踏みがち、長期計画より目の前の体験を優先する、周囲がついてこられないスピード感、エネルギーの使いどころに波がある</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは「強烈な刺激」を燃料にして人生を駆動させてきました。美食、スリル、消費、刹那的な快楽。次々と刺激を投入することで、生きている実感を保ってきた人です。しかしその奥には、何も起きていない静かな時間や、そこから立ち上がる虚無感を直視することへの強い恐れが潜んでいるのではないでしょうか。常に外側を求め、満たされているはずなのに乾きが消えない感覚。その渇望は、刺激の量では決して解消されないものかもしれません。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>快楽優先（気持ちよさを重視）／衝動行動（我慢が続かない）／現在集中（先のことを後回し）／自己正当化（後から理由をつける）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>リスクを冒してでも、手に入れたいものを掴んだときの、脳が痺れるような快感はありませんか。失う可能性と引き換えに得た成功は、単なる成果以上に、あなたの生を強く実感させたはずです。あるいは、我慢して真面目にやったにもかかわらず報われなかった経験から、「正直に生きるのは馬鹿らしい」と悟った瞬間。そのとき、あなたは欲望にブレーキをかけるのをやめ、より分かりやすく、より強い刺激を選ぶようになったのかもしれません。刺激は空虚を一時的に埋めますが、決して満たし切ることはありません。それでも、止まれなくなっていった可能性があります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>あなたはこれまで、「何も起きない静かな時間」をあまり経験してこなかったかもしれません。しかしその静けさの中にこそ、刺激の連続では見えなかった自分自身の本当の輪郭が浮かび上がってきます。何も足さない時間は、退屈ではなく、あなたの王としての器を広げてくれる貴重な体験です。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>圧倒的なバイタリティを、もっと深い充足感へとつなげることが次のテーマです。「今この瞬間を全力で味わう」というあなたの生き方は、多くの人にはできない素晴らしい才能です。そこに「静けさの中で自分と向き合う時間」が加わったとき、一時的な興奮ではなく、人生そのものが満たされていく感覚を手に入れることができます。あなたのエネルギーは、方向を定めれば、とてつもないものを生み出す力になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>スマホを置いて、静かな森へ入るか、一日を水だけで過ごしてみてください。溢れる情報や食事というインプットを完全に断つ時間を作ってください。最初は発狂しそうなほどの退屈に襲われますが、その壁を越えた先にある「澄み渡った意識」の中に、本当の王としての威厳が宿り始めます</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">欲しいものに向かって迷わず動いてきた。我慢して報われなかった経験から、とりあえず動く方が早いと学んできた。決断が速い、最初の一手が軽い。ただ同じ理由で、興味が薄れると手が止まる。熱量の落差が、周囲には読みにくい。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>一度ターゲットを定めると、驚異的な集中力とスピードで動く。短期決戦で爆発的な成果を出すのが得意。</li>
-                    <li>熱が冷めると急に動きが鈍くなる。本人には自覚があることもないこともある。</li>
-                    <li>自分の欲求を優先する判断をしやすい。結果的に正しいことも多いが、周囲との摩擦になることもある。</li>
-                    <li>「今」に集中する。長期の計画より、目の前の体験を優先する。締め切りが遠いと動きが鈍い。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>何も起きない静かな時間、一つのことを長期にわたって積み上げる経験を積むと、瞬発力だけで動いていたものに持続する力が加わる。</li>
-                    <li>動く前に「誰の何を変えるか」を確認する習慣が身につくと、エネルギーが成果に変わりやすくなる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>一度ターゲットを定めると、驚異的な集中力とスピードで動く。短期決戦で爆発的な成果を出すのが得意。</li>
+                    <li>熱が冷めると急に動きが鈍くなる。本人には自覚があることもないこともある。</li>
+                    <li>自分の欲求を優先する判断をしやすい。結果的に正しいことも多いが、周囲との摩擦になることもある。</li>
+                    <li>「今」に集中する。長期の計画より、目の前の体験を優先する。締め切りが遠いと動きが鈍い。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>何も起きない静かな時間、一つのことを長期にわたって積み上げる経験を積むと、瞬発力だけで動いていたものに持続する力が加わる。</li>
+                    <li>動く前に「誰の何を変えるか」を確認する習慣が身につくと、エネルギーが成果に変わりやすくなる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>計画と進捗の確認を誰かが担う。本人が苦手な部分を周囲が補う役割分担を最初に決めておく。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole inactive">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>決断の速さ、バイタリティ、欲望への素直さ、惹きつける野性味</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>ブレーキより先にアクセルを踏みがち、長期計画より目の前の体験を優先する、周囲がついてこられないスピード感、エネルギーの使いどころに波がある</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは「強烈な刺激」を燃料にして人生を駆動させてきました。美食、スリル、消費、刹那的な快楽。次々と刺激を投入することで、生きている実感を保ってきた人です。しかしその奥には、何も起きていない静かな時間や、そこから立ち上がる虚無感を直視することへの強い恐れが潜んでいるのではないでしょうか。常に外側を求め、満たされているはずなのに乾きが消えない感覚。その渇望は、刺激の量では決して解消されないものかもしれません。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>快楽優先（気持ちよさを重視）／衝動行動（我慢が続かない）／現在集中（先のことを後回し）／自己正当化（後から理由をつける）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>圧倒的なバイタリティを、もっと深い充足感へとつなげることが次のテーマです。「今この瞬間を全力で味わう」というあなたの生き方は、多くの人にはできない素晴らしい才能です。そこに「静けさの中で自分と向き合う時間」が加わったとき、一時的な興奮ではなく、人生そのものが満たされていく感覚を手に入れることができます。あなたのエネルギーは、方向を定めれば、とてつもないものを生み出す力になります。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

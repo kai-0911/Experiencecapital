@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Forest Keeper</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole active">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="10.webp" alt="森の番人">
         <p class="tagline">安心と安定が第一。波風を立てず、昨日と同じ今日が続くことを望む。<br>変化は脅威であり、慣れ親しんだ環境や関係性を死守しようとする。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">内向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">秩序</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">関係</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">物質</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>安心と安定が第一。波風を立てず、昨日と同じ今日が続くことを望む。変化は脅威であり、慣れ親しんだ環境や関係性を死守しようとする。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>協調性、継続力、安心感、平和主義</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>事なかれ主義、決断の先送り、主体性の欠如、変化への恐怖</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは「今ある場所」を維持することに全力を注いできました。 嵐が来てもじっと耐え、動かないことで平穏を守り続けてきた人です。その存在は、多くの人に安心感を与えてきたでしょう。 しかしその結果、あなた自身はその役割に縛られ、変化することを恐れ、同じ場所から一歩も動けなくなってはいないでしょうか。 周囲の安心は、あなたの「停止」によって支えられている。その事実が、あなたを静かに疲弊させている可能性もあります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>安定志向（変化より継続）／リスク回避（失敗を避ける）／調和重視（衝突を好まない）／慎重判断（動くまで時間がかかる）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>過去の変化によって、大切なものを失ったトラウマはありませんか。 環境が変わったことで、人間関係や居場所、役割が一気に崩れ去った経験。 その痛みは、「変わること」そのものを危険なものとして、あなたの記憶に深く刻み込んだはずです。 あるいは、特定のコミュニティに属したことで初めて「ここにいていいんだ」という、深い安心感を得た記憶。 その居場所を失う恐怖と執着が、あなたを変化を拒む番人へと仕立て上げました。 守ることは安定をもたらしますが、同時に、あなた自身の時間を止めてしまうこともあります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「未知への冒険と、健全な摩擦」 一人で知らない土地へ行くことや、あえて周囲と異なる意見を言って議論すること。安定した地位を捨てて新しい何かに挑戦し、嫌われるリスクを取ること。あなたは「予測できない事態」を避けるあまり、人生の鮮やかな躍動感を逃してきたのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>変わらないためにこそ、変わる勇気を持つ必要があります。 あなたが守り続けてきた存在は尊いものですが、外の世界を知らないままでは、やがて息苦しくなってしまいます。 番人という役割を一度降り、責任や立場を背負わない「ただの旅人」として歩いてみること。 そこで見聞きする風景や人との出会いが、あなたの守ってきた場所に新しい意味と深みを与えてくれます。 その往復こそが、あなたの人生を静かに再生させていく道になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>通勤ルートを変えるか、入ったことのない店に入ってください。日常の小さなルーチンを、自分自身の手で壊してみてください。最初は強い不安を感じるかもしれませんが、世界はあなたが思うよりもずっと安全で、変化は怖くないということを、身体感覚で知ることが大切です。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">変化によって大切なものを失った体験から、安定を守ることに全力を注いできた。同じ場所に留まり続けることで、周囲に安心感を与えてきた。一貫して場を守る力、長期にわたって関係を維持する力は、そこからきている。ただ同じ理由で、変化が必要な場面で動き出すまでに時間がかかる。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>毎日同じクオリティで仕事をこなす。波風を立てず、安定した状態を維持することに力を使う。</li>
-                    <li>急な変更に強い抵抗を感じる。変化の理由が説明されないと、動きが止まる。</li>
-                    <li>リスクを取る判断を先送りにする。最悪のケースを先に考えるため、踏み出すまでに時間がかかる。</li>
-                    <li>長期の関係を大切にする。新しい関係より、既存の関係を深めることに力を使う。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>一人で知らない場所に飛び込むこと、周囲と異なる意見を言うことを積むと、安定を守る力に変化に対応する力が加わる。</li>
-                    <li>小さな変化を意図的に日常に入れる習慣が、守れる範囲を広げる。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>毎日同じクオリティで仕事をこなす。波風を立てず、安定した状態を維持することに力を使う。</li>
+                    <li>急な変更に強い抵抗を感じる。変化の理由が説明されないと、動きが止まる。</li>
+                    <li>リスクを取る判断を先送りにする。最悪のケースを先に考えるため、踏み出すまでに時間がかかる。</li>
+                    <li>長期の関係を大切にする。新しい関係より、既存の関係を深めることに力を使う。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>一人で知らない場所に飛び込むこと、周囲と異なる意見を言うことを積むと、安定を守る力に変化に対応する力が加わる。</li>
+                    <li>小さな変化を意図的に日常に入れる習慣が、守れる範囲を広げる。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>意見を求めるとき「どう思う？」より「何が心配？」の方が本音が出やすい。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole active">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>協調性、継続力、安心感、平和主義</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>事なかれ主義、決断の先送り、主体性の欠如、変化への恐怖</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは「今ある場所」を維持することに全力を注いできました。 嵐が来てもじっと耐え、動かないことで平穏を守り続けてきた人です。その存在は、多くの人に安心感を与えてきたでしょう。 しかしその結果、あなた自身はその役割に縛られ、変化することを恐れ、同じ場所から一歩も動けなくなってはいないでしょうか。 周囲の安心は、あなたの「停止」によって支えられている。その事実が、あなたを静かに疲弊させている可能性もあります。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>安定志向（変化より継続）／リスク回避（失敗を避ける）／調和重視（衝突を好まない）／慎重判断（動くまで時間がかかる）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>変わらないためにこそ、変わる勇気を持つ必要があります。 あなたが守り続けてきた存在は尊いものですが、外の世界を知らないままでは、やがて息苦しくなってしまいます。 番人という役割を一度降り、責任や立場を背負わない「ただの旅人」として歩いてみること。 そこで見聞きする風景や人との出会いが、あなたの守ってきた場所に新しい意味と深みを与えてくれます。 その往復こそが、あなたの人生を静かに再生させていく道になります。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->

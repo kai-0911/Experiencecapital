@@ -756,6 +756,21 @@
         .exc-en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.68rem; color: #aaa; letter-spacing: 0.08em; font-weight: 400; }
         .exc-en em { font-style: normal; color: #A8456A; }
         .exc-ja { font-family: 'Shippori Mincho', serif; font-size: 0.58rem; color: #999; letter-spacing: 0.12em; font-weight: 400; }
+
+        /* ===== 2026-12 組み替え ===== */
+        .story-section .detail-content { padding-top: 40px; }
+        .more-box { margin: 10px 0 30px; border-top: 1px solid #eee; }
+        .more-box > summary { list-style: none; cursor: pointer; text-align: center; padding: 22px 10px; font-family: 'Shippori Mincho', serif; font-size: 0.95rem; color: var(--primary); letter-spacing: 0.05em; }
+        .more-box > summary::-webkit-details-marker { display: none; }
+        .more-box > summary::after { content: ' ＋'; }
+        .more-box[open] > summary::after { content: ' －'; }
+        .more-box .work-block { opacity: 1 !important; transform: none !important; }
+        .more-section .detail-content { padding-top: 20px; padding-bottom: 20px; }
+        .more-section .detail-item, .more-section .detail-item.more-last { background: #fff !important; border-left: 3px solid var(--accent) !important; box-shadow: none !important; padding: 30px !important; margin: 0 0 30px !important; border-radius: 2px !important; }
+        .more-section .detail-item h3 { color: var(--primary-dark) !important; font-size: 1.1rem !important; }
+        .more-section .detail-item h3::before { content: none !important; }
+        .more-section .detail-item p { color: #555 !important; font-size: 0.95rem !important; }
+        .axes-section .axes-spectrum { padding-top: 10px; background: transparent; }
     </style>
 </head>
 <body>
@@ -776,57 +791,11 @@
         <p class="character-name-en-hero">The Mapless Traveler</p>
     </div>
 
-    <!-- 4軸スペクトラム -->
-    <div class="axes-spectrum fade-in-section">
-        <div class="axes-spectrum-grid">
-            <div class="axis-row">
-                <span class="axis-pole active">内向</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">外向</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">秩序</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">自由</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole active">独立</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole inactive">関係</span>
-            </div>
-            <div class="axis-row">
-                <span class="axis-pole inactive">精神</span>
-                <span class="axis-divider"></span>
-                <span class="axis-pole active">物質</span>
-            </div>
-        </div>
-    </div>
-
     <!-- キャラクター画像 -->
     <div class="character-visual fade-in-section">
         <img class="character-img" crossorigin="anonymous" src="6.webp" alt="地図を持たない旅人">
         <p class="tagline">何かに縛られることを極端に嫌う。<br>計画や約束は自由を奪う鎖であり、常に「ここではないどこか」へ行ける余地を残しておきたい。</p>
     </div>
-
-    <!-- 4軸表示 -->
-    <div class="axes-section fade-in-section">
-        <h2 class="section-title">あなたの4つの軸</h2>
-        <div class="axes-grid">
-            <div class="axis-card">
-                <div class="axis-value">内向</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">自由</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">独立</div>
-            </div>
-            <div class="axis-card">
-                <div class="axis-value">物質</div>
-            </div>
-        </div>
-    </div>
-
 
     <!-- 体験資本マップ -->
     <div class="radar-recap fade-in-section">
@@ -839,69 +808,32 @@
         <h2 class="reading-title" id="readingTitle">あなたの体験資本を読み解く</h2>
         <div id="readingContent"></div>
     </div>
-    <!-- 詳細情報 -->
-    <div class="detail-section">
+    <!-- 体験の物語：形作った体験 → まだ少ない体験 → 次の一歩 -->
+    <div class="detail-section story-section">
         <div class="detail-content">
             <div class="detail-item fade-in-section">
-                <h3>キャラクター特徴</h3>
-                <p>何かに縛られることを極端に嫌う。計画や約束は自由を奪う鎖であり、常に「ここではないどこか」へ行ける余地を残しておきたい。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>強み</h3>
-                <p>柔軟性、適応力、常識外の発想、ストレスフリー</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>副作用</h3>
-                <p>一つの場所に留まるのが苦手、長期的なコミットメントに窮屈さを感じる、積み上げ型の成長が後回しになりがち、周囲に心配されることがある</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験から分かるあなたの性格</h3>
-                <p>あなたは人生において、「柔軟な変化」と「未知への探索」を繰り返してきました。 窮屈な停滞を敏感に察知し、自らの居場所を軽やかに変えていくことで、自分らしい感性を守り続けてきた人です。その鋭い直感と圧倒的なフットワークは、あなたを幾度となく救い、新しい世界との出会いをもたらしてくれたはずです。一つの場所に留まらず、「風のように多くの景色を渡り歩く」ことで、あなたにしか描けない彩り豊かな経験を積み重ねてきました。 自由であることは時に孤独を伴いますが、それはあなたが「何者にも縛られず、常に新しい自分を選び直せる」強さを持っている証です。その身軽さこそが、不確実な現代を自由に切り拓く最大の武器になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>体験の傾向</h3>
-                <p>自由志向（縛られるのを嫌う）／回避行動（違和感から即離脱）／直感判断（深く考えず選ぶ）／定着困難（同じ場所に留まりにくい）</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>人生に影響を与えた体験</h3>
+                <h3>あなたを形作った体験</h3>
                 <p>計画のない旅先で思わぬ幸運に出会い、「案外なんとかなる」と味をしめた経験はありませんか。準備不足や無計画さを笑い飛ばすような偶然に救われ、そのたびに、動いてさえいれば世界は味方してくれると信じるようになったのかもしれません。あるいは、重い責任や約束から逃げ出したとき、罪悪感よりも「助かった」という安堵感が勝った出来事。その瞬間、肩にのしかかっていた重圧が消え、再び身軽な自分に戻れた感覚。その解放感は強烈で、「留まること」や「根を張ること」を、無意識のうちに危険な選択肢として記憶させたはずです。あなたが動き続けてきたのは、自由を求めたからだけでなく、縛られる恐怖から身を守るためだったのかもしれません。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>不足している体験/避けてきた体験</h3>
+                <h3>まだ少ない体験</h3>
                 <p>「一つの場所に根を下ろしてみること」 面倒な関係にあえて留まること、植物を育てるような変化の少ない日常、長期的な約束を守り通す経験。それは自由を失うことではなく、あなたの旅に「帰る場所」を与えてくれる体験です。根っこを持った旅人は、もっと遠くまで行けるようになります。</p>
             </div>
             <div class="detail-item fade-in-section">
-                <h3>あなたの体験から見える人生課題</h3>
-                <p>あなたの軽やかさと柔軟性は、多くの人が羨む才能です。次のステージは、その自由に「深さ」を加えることです。「嫌なものから離れる自由」から「大切なものを選び取る自由」へ。一つの場所や関係にあえて根を下ろしてみることは、不自由の始まりではなく、あなたの人生に初めて確かな物語を与えてくれる選択になります。</p>
-            </div>
-            <div class="detail-item fade-in-section">
-                <h3>アドバイス</h3>
+                <h3>次の一歩</h3>
                 <p>観葉植物を買うか、1年後の約束をしてみてください。あなたをその場に繋ぎ止める「小さな重し」を持ってください。毎日水をやらなければ枯れてしまう命を預かったり、1年後の自分を予約したりすること。逃げ場をなくし、帰る場所を自ら作ることで、あなたの本当の旅がようやく始まります。</p>
             </div>
         </div>
     </div>
 
-
-
-
-    <!-- 仕事で体験資本を活かす方法 -->
+    <!-- 仕事で活きる体験資本 -->
     <div class="work-section">
         <div class="work-inner">
-            <h2 class="work-main-title fade-in-section">仕事で体験資本を活かす方法</h2>
+            <h2 class="work-main-title fade-in-section">仕事で活きる体験資本</h2>
 
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">あなたの体験資本が仕事に出る瞬間</h3>
                 <p class="work-block-text">縛られるより離れる方が結果的にうまくいった体験を繰り返してきた。無計画でも動いてさえいれば道が開くという経験が積み重なっている。状況が変わっても焦らない力、前例がない場面で直感で動ける力は、そこからきている。ただ同じ理由で、一つのことを積み上げる前に次へ向かいたくなる。</p>
-            </div>
-
-            <div class="work-block fade-in-section">
-                <h3 class="work-block-title">仕事の癖</h3>
-                <ul class="work-list">
-                    <li>前例のないトラブルが発生しても、パニックにならない。「とりあえずやってみましょう」と動ける。</li>
-                    <li>細かい管理や報告を後回しにする。動くことへの優先度が高く、記録や共有が抜けやすい。</li>
-                    <li>飽きのサインが早い。同じことを繰り返す期間が続くと、集中力が落ちる前に次を探し始める。</li>
-                    <li>新しい人やアイデアを持ち込む。社内外を軽やかに行き来し、情報や人脈をどんどん更新する。</li>
-                </ul>
             </div>
 
             <div class="work-block fade-in-section">
@@ -927,14 +859,6 @@
             </div>
 
             <div class="work-block fade-in-section">
-                <h3 class="work-block-title">成長の伸び代</h3>
-                <ul class="work-list">
-                    <li>面倒な関係に留まること、長期的な約束を守り通すことを積むと、身軽さと信頼が両立し、動ける範囲が広がる。</li>
-                    <li>一つのことを最後まで完走した体験が、次の動きへの自信を変える。</li>
-                </ul>
-            </div>
-
-            <div class="work-block fade-in-section">
                 <h3 class="work-block-title">補完しあえるタイプ</h3>
                 <div class="work-compat-list">
                     <div class="work-compat-item">
@@ -955,6 +879,27 @@
                 </div>
             </div>
 
+            <details class="more-box">
+                <summary>続きを読む（仕事の癖・成長の伸び代・一緒に働く人へ）</summary>
+                <div class="more-inner">
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">仕事の癖</h3>
+                <ul class="work-list">
+                    <li>前例のないトラブルが発生しても、パニックにならない。「とりあえずやってみましょう」と動ける。</li>
+                    <li>細かい管理や報告を後回しにする。動くことへの優先度が高く、記録や共有が抜けやすい。</li>
+                    <li>飽きのサインが早い。同じことを繰り返す期間が続くと、集中力が落ちる前に次を探し始める。</li>
+                    <li>新しい人やアイデアを持ち込む。社内外を軽やかに行き来し、情報や人脈をどんどん更新する。</li>
+                </ul>
+            </div>
+
+            <div class="work-block fade-in-section">
+                <h3 class="work-block-title">成長の伸び代</h3>
+                <ul class="work-list">
+                    <li>面倒な関係に留まること、長期的な約束を守り通すことを積むと、身軽さと信頼が両立し、動ける範囲が広がる。</li>
+                    <li>一つのことを最後まで完走した体験が、次の動きへの自信を変える。</li>
+                </ul>
+            </div>
+
             <div class="work-block fade-in-section">
                 <h3 class="work-block-title">一緒に働く人が意識すべきこと</h3>
                 <ul class="work-list">
@@ -963,13 +908,62 @@
                     <li>飽き始めたら新しい役割や刺激を投入する。それが、この人の力を場に留める最も現実的な方法。</li>
                 </ul>
             </div>
+
+                </div>
+            </details>
         </div>
+    </div>
+
+    <!-- 体験の向き -->
+    <div class="axes-section fade-in-section">
+        <h2 class="section-title">体験の向き</h2>
+    <div class="axes-spectrum">
+        <div class="axes-spectrum-grid">
+            <div class="axis-row">
+                <span class="axis-pole active">内向</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">外向</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">秩序</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">自由</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole active">独立</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole inactive">関係</span>
+            </div>
+            <div class="axis-row">
+                <span class="axis-pole inactive">精神</span>
+                <span class="axis-divider"></span>
+                <span class="axis-pole active">物質</span>
+            </div>
+        </div>
+    </div>
+
     </div>
 
     <!-- 相性キャラ -->
     <div class="compat-section fade-in-section" id="compatSection">
         <h2 class="compat-title" id="compatTitle">体験が近い・遠いタイプ</h2>
         <div class="compat-cards" id="compatCards"></div>
+    </div>
+
+    <!-- 詳しい読み解き -->
+    <div class="detail-section more-section">
+        <div class="detail-content">
+            <details class="more-box">
+                <summary>詳しい読み解きを読む</summary>
+                <div class="more-inner">
+                    <div class="detail-item"><h3>強み</h3><p>柔軟性、適応力、常識外の発想、ストレスフリー</p></div>
+                    <div class="detail-item"><h3>偏りから生まれやすいこと</h3><p>一つの場所に留まるのが苦手、長期的なコミットメントに窮屈さを感じる、積み上げ型の成長が後回しになりがち、周囲に心配されることがある</p></div>
+                    <div class="detail-item"><h3>体験から見えるあなたらしさ</h3><p>あなたは人生において、「柔軟な変化」と「未知への探索」を繰り返してきました。 窮屈な停滞を敏感に察知し、自らの居場所を軽やかに変えていくことで、自分らしい感性を守り続けてきた人です。その鋭い直感と圧倒的なフットワークは、あなたを幾度となく救い、新しい世界との出会いをもたらしてくれたはずです。一つの場所に留まらず、「風のように多くの景色を渡り歩く」ことで、あなたにしか描けない彩り豊かな経験を積み重ねてきました。 自由であることは時に孤独を伴いますが、それはあなたが「何者にも縛られず、常に新しい自分を選び直せる」強さを持っている証です。その身軽さこそが、不確実な現代を自由に切り拓く最大の武器になります。</p></div>
+                    <div class="detail-item"><h3>体験の傾向</h3><p>自由志向（縛られるのを嫌う）／回避行動（違和感から即離脱）／直感判断（深く考えず選ぶ）／定着困難（同じ場所に留まりにくい）</p></div>
+                    <div class="detail-item more-last"><h3>これからの課題</h3><p>あなたの軽やかさと柔軟性は、多くの人が羨む才能です。次のステージは、その自由に「深さ」を加えることです。「嫌なものから離れる自由」から「大切なものを選び取る自由」へ。一つの場所や関係にあえて根を下ろしてみることは、不自由の始まりではなく、あなたの人生に初めて確かな物語を与えてくれる選択になります。</p></div>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- シェアカード -->
