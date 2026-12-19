@@ -1065,7 +1065,7 @@ if (!hasParams) {
     const rd = document.querySelector('.reading-section');
     const sc = document.querySelector('.share-card-section');
     if (cs) cs.style.display = 'none';
-    if (ax) ax.style.display = 'none';
+    // 体験の向き（.axes-section）はキャラごとに固定なので、診断を経ない場合も表示する
     if (rc) rc.style.display = 'none';
     if (rd) rd.style.display = 'none';
     if (sc) sc.style.display = 'none';
